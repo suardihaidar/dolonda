@@ -5,6 +5,21 @@ Commit messages serve as the primary identifiers for each recorded entry.
 
 ---
 
+## [0.8.0] — 2026-12-02
+
+### Logo — Mountain as the Letter D
+
+- **`feat(brand): redesign the logo as a mountain that forms the letter D`**
+  - **Details:** The brand had no mark, only the "Dolonda" wordmark, and the favicon was a separate D-plus-dot glyph. The new mark makes the letter D itself a mountain: the left edge is the cliff face, the top rises into a summit, the ridge slopes down, and the bowl rounds out the D. The counter stays empty, so nothing is drawn *inside* the letter.
+  - **Mark (`src/components/ui/Logo.tsx`):** New `LogoMark` component rendering a single stroked path on a 24-unit grid (`stroke="currentColor"`, `strokeWidth 2.4`). Monochrome by design so it inherits text color on any surface. Geometry was prototyped and rendered at 240/64/30/28/22/16px before locking the path.
+  - **Usage:** `Navbar.tsx` and `Footer.tsx` now place the mark before the wordmark (`h-7` and `h-8`, `gap-2`), inheriting the existing `group-hover` fade. The mobile drawer has no wordmark, so it needed no change.
+  - **Favicon (`public/favicon.svg`):** Same path, warm white (`#FCFAF5`) on the `#202020` rounded badge. The old D-plus-lime-dot glyph is gone; the mark is now a line D whose summit reads at 16px.
+  - **Verified:** `npm run build` clean (0 TypeScript errors, 34 modules, 2.69 kB HTML, 5.39 kB gzip CSS, 61.65 kB gzip JS). Rendered at multiple sizes to confirm the D stays legible at favicon scale.
+
+- **Release:** `package.json` and `package-lock.json` bumped `0.7.0` → `0.8.0`.
+
+---
+
 ## [0.7.0] — 2026-12-02
 
 ### Indonesian Localization (EN/ID)

@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useContent } from '../../content';
 import { LanguageToggle } from '../ui/LanguageToggle';
+import { LogoMark } from '../ui/Logo';
 import { MobileMenu } from './MobileMenu';
 
 export const Navbar: React.FC = () => {
@@ -43,9 +44,10 @@ export const Navbar: React.FC = () => {
                   : 'smooth',
               });
             }}
-            className="group flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-accent rounded-sm py-1"
+            className="group flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-accent rounded-sm py-1"
             aria-label={nav.homeAria}
           >
+            <LogoMark className="h-7 w-7 text-ink transition-colors group-hover:text-ink/80" />
             <span className="font-heading text-2xl font-bold tracking-tight text-ink group-hover:text-ink/80 transition-colors">
               Dolonda
             </span>

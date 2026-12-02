@@ -1,6 +1,7 @@
 import React from 'react';
 import { useContent } from '../../content';
 import { contactDetails } from '../../data/contact';
+import { LogoMark } from '../ui/Logo';
 
 export const Footer: React.FC = () => {
   const { nav, footer } = useContent();
@@ -20,9 +21,10 @@ export const Footer: React.FC = () => {
             <a
               href="#home"
               onClick={scrollToTop}
-              className="group inline-flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-accent rounded-sm py-1"
+              className="group inline-flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-accent rounded-sm py-1"
               aria-label={footer.homeAria}
             >
+              <LogoMark className="h-8 w-8 text-ink transition-colors group-hover:text-ink/80" />
               <span className="font-heading text-3xl font-bold tracking-tight text-ink group-hover:text-ink/80 transition-colors">
                 Dolonda
               </span>
