@@ -1,8 +1,10 @@
 import React from 'react';
-import { navigationLinks } from '../../data/navigation';
+import { useContent } from '../../content';
 import { contactDetails } from '../../data/contact';
 
 export const Footer: React.FC = () => {
+  const { nav, footer } = useContent();
+
   const scrollToTop = (e: React.MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault();
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -19,21 +21,21 @@ export const Footer: React.FC = () => {
               href="#home"
               onClick={scrollToTop}
               className="group inline-flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-accent rounded-sm py-1"
-              aria-label="Dolonda: Return to Top"
+              aria-label={footer.homeAria}
             >
               <span className="font-heading text-3xl font-bold tracking-tight text-ink group-hover:text-ink/80 transition-colors">
                 Dolonda
               </span>
             </a>
             <p className="font-body text-sm sm:text-base text-ink-muted leading-relaxed">
-              Right-sized websites and apps by Ardi.
+              {footer.tagline}
             </p>
           </div>
 
           {/* Quick Navigation Links */}
           <div className="flex flex-col sm:flex-row items-start sm:items-center gap-6 sm:gap-8">
-            <nav className="flex flex-wrap gap-6" aria-label="Footer Navigation">
-              {navigationLinks.map((link) => (
+            <nav className="flex flex-wrap gap-6" aria-label={footer.navAria}>
+              {nav.items.map((link) => (
                 <a
                   key={link.href}
                   href={link.href}
@@ -49,9 +51,9 @@ export const Footer: React.FC = () => {
               href="#home"
               onClick={scrollToTop}
               className="inline-flex items-center gap-1.5 font-mono text-xs text-ink-subtle hover:text-ink transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-accent rounded-sm py-1"
-              aria-label="Back to top"
+              aria-label={footer.backToTopAria}
             >
-              <span>Back to Top</span>
+              <span>{footer.backToTop}</span>
               <span className="font-bold">↑</span>
             </a>
           </div>
@@ -60,7 +62,7 @@ export const Footer: React.FC = () => {
         {/* Lower Footer: Social Links, Disclaimer & Copyright */}
         <div className="pt-8 border-t border-border-subtle/80 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 text-xs font-mono text-ink-subtle">
           <div className="flex items-center gap-6">
-            <span>Connect:</span>
+            <span>{footer.connect}</span>
             <a
               href={contactDetails.githubUrl}
               target="_blank"
@@ -86,8 +88,8 @@ export const Footer: React.FC = () => {
           </div>
 
           <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-6">
-            <span>Built with React, TypeScript &amp; Tailwind CSS</span>
-            <span>© 2026 Dolonda. All rights reserved.</span>
+            <span>{footer.builtWith}</span>
+            <span>{footer.copyright}</span>
           </div>
         </div>
       </div>

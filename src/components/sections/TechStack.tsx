@@ -1,33 +1,35 @@
 import React from 'react';
-import { techPillars } from '../../data/techStack';
+import { useContent } from '../../content';
 
 export const TechStack: React.FC = () => {
+  const { tech } = useContent();
+
   return (
     <section
       id="tech-stack"
       className="py-24 sm:py-32 px-6 sm:px-8 md:px-12 max-w-container mx-auto w-full border-t border-border-subtle"
-      aria-label="Technologies and Technical Capabilities"
+      aria-label={tech.aria}
     >
       {/* Section header */}
       <div className="flex flex-col md:flex-row md:items-baseline justify-between gap-4 mb-16">
         <div className="space-y-2">
-          <span className="font-mono text-xs text-ink-subtle uppercase tracking-widest">04 / Stack</span>
+          <span className="font-mono text-xs text-ink-subtle uppercase tracking-widest">{tech.label}</span>
           <h2 className="font-heading text-[clamp(2rem,4vw,3rem)] font-bold text-ink tracking-tight leading-tight">
-            Tools &amp; Stack
+            {tech.title}
           </h2>
         </div>
         <p className="font-body text-sm text-ink-muted max-w-xs leading-relaxed text-left md:text-right">
-          Tools and stack, selected by project requirements.
+          {tech.intro}
         </p>
       </div>
 
       {/* Three-pillar typographic catalog — no badge boxes */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-0 border border-border-subtle">
-        {techPillars.map((pillar, index) => (
+        {tech.pillars.map((pillar, index) => (
           <div
             key={pillar.id}
             className={`p-8 sm:p-10 space-y-6 ${
-              index < techPillars.length - 1
+              index < tech.pillars.length - 1
                 ? 'border-b md:border-b-0 md:border-r border-border-subtle'
                 : ''
             }`}
@@ -60,7 +62,7 @@ export const TechStack: React.FC = () => {
 
       {/* Zero-bloat philosophy: inline footnote, not a banner */}
       <p className="mt-8 font-mono text-xs text-ink-subtle border-t border-border-subtle pt-6">
-        Clean web standards and strict TypeScript over heavy component suites.
+        {tech.footnote}
       </p>
     </section>
   );

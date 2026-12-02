@@ -1,10 +1,13 @@
 import React, { useCallback, useState } from 'react';
-import { projects } from '../../data/projects';
+import { getProjects, useContent, useLocale } from '../../content';
 import { Project } from '../../types';
 import { ProjectCard } from '../ui/ProjectCard';
 import { ProjectGallery } from '../ui/ProjectGallery';
 
 export const SelectedWork: React.FC = () => {
+  const { work } = useContent();
+  const { locale } = useLocale();
+  const projects = getProjects(locale);
   const [activeProject, setActiveProject] = useState<Project | null>(null);
 
   const closeGallery = useCallback(() => setActiveProject(null), []);
@@ -13,18 +16,18 @@ export const SelectedWork: React.FC = () => {
     <section
       id="work"
       className="py-24 sm:py-32 px-6 sm:px-8 md:px-12 max-w-container mx-auto w-full border-t border-border-subtle"
-      aria-label="Selected Work"
+      aria-label={work.aria}
     >
       {/* Section header — editorial label format */}
       <div className="flex flex-col md:flex-row md:items-baseline justify-between gap-4 mb-16">
         <div className="space-y-2">
-          <span className="font-mono text-xs text-ink-subtle uppercase tracking-widest">01 / Work</span>
+          <span className="font-mono text-xs text-ink-subtle uppercase tracking-widest">{work.label}</span>
           <h2 className="font-heading text-[clamp(2rem,4vw,3rem)] font-bold text-ink tracking-tight leading-tight">
-            Selected Work
+            {work.title}
           </h2>
         </div>
         <p className="font-body text-sm text-ink-muted max-w-sm leading-relaxed">
-          Client work and concept studies across desktop and web interfaces.
+          {work.intro}
         </p>
       </div>
 
@@ -37,8 +40,7 @@ export const SelectedWork: React.FC = () => {
 
       {/* Authenticity footnote — inline text, not a banner card */}
       <p className="mt-12 font-mono text-xs text-ink-subtle border-t border-border-subtle pt-6">
-        Concept studies are self-initiated explorations of layout and frontend architecture, not
-        commissioned client work. (Ardi, {new Date().getFullYear()})
+        {work.footnote(new Date().getFullYear())}
       </p>
 
       {activeProject && (

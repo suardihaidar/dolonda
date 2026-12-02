@@ -41,8 +41,7 @@ export interface TechPillar {
 
 export interface ContactInfo {
   email: string;
-  whatsappUrl: string;
+  whatsappNumber: string;
   linkedinUrl: string;
   githubUrl: string;
-  location: string;
 }

@@ -1,8 +1,10 @@
 import React, { useState, useEffect } from 'react';
-import { navigationLinks } from '../../data/navigation';
+import { useContent } from '../../content';
+import { LanguageToggle } from '../ui/LanguageToggle';
 import { MobileMenu } from './MobileMenu';
 
 export const Navbar: React.FC = () => {
+  const { nav, menu } = useContent();
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
@@ -42,7 +44,7 @@ export const Navbar: React.FC = () => {
               });
             }}
             className="group flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-accent rounded-sm py-1"
-            aria-label="Dolonda: Home"
+            aria-label={nav.homeAria}
           >
             <span className="font-heading text-2xl font-bold tracking-tight text-ink group-hover:text-ink/80 transition-colors">
               Dolonda
@@ -52,9 +54,9 @@ export const Navbar: React.FC = () => {
           {/* Desktop Navigation Links */}
           <nav
             className="hidden md:flex items-center gap-8"
-            aria-label="Main Navigation"
+            aria-label={nav.mainAria}
           >
-            {navigationLinks.map((item) => (
+            {nav.items.map((item) => (
               <a
                 key={item.href}
                 href={item.href}
@@ -67,11 +69,12 @@ export const Navbar: React.FC = () => {
 
           {/* Desktop Call to Action */}
           <div className="hidden md:flex items-center gap-4">
+            <LanguageToggle />
             <a
               href="#contact"
               className="inline-flex items-center justify-center text-xs font-mono font-medium uppercase tracking-wider px-5 py-2.5 rounded-full bg-ink text-canvas hover:bg-ink/85 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-accent hover:-translate-y-0.5 active:translate-y-0"
             >
-              Let's Talk
+              {menu.talkCta}
             </a>
           </div>
 
@@ -82,7 +85,7 @@ export const Navbar: React.FC = () => {
             className="md:hidden relative z-50 p-2.5 rounded-full text-ink hover:bg-canvas-subtle transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-accent"
             aria-expanded={isMobileMenuOpen}
             aria-controls="mobile-navigation-menu"
-            aria-label={isMobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-label={isMobileMenuOpen ? menu.closeAria : menu.openAria}
           >
             <div className="w-6 h-5 flex flex-col justify-between items-center">
               <span
@@ -109,7 +112,7 @@ export const Navbar: React.FC = () => {
       <MobileMenu
         isOpen={isMobileMenuOpen}
         onClose={() => setIsMobileMenuOpen(false)}
-        items={navigationLinks}
+        items={nav.items}
       />
     </>
   );

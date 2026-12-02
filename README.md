@@ -13,7 +13,7 @@ Dolonda builds websites, web apps, and mobile apps, recommending the simplest st
 - **Founder:** Suardi (Ardi)
 - **Current Positioning:** Software Consultant & Developer (Remote Worldwide · Indonesia, GMT+8)
 - **Future Direction:** Small Creative Development Studio
-- **Version:** `0.6.0`
+- **Version:** `0.7.0`
 - **Core Capabilities (`Services`):**
   1. **Websites & Landing Pages** (*From $100*) — Static pages on free Cloudflare Pages hosting, or WordPress when the client needs to edit content. WordPress work is build-and-handover: hosting, plugin updates, and backups stay with the client.
   2. **React, React Native & Figma-to-Code** (*From $150*) — Figma-to-code, React web apps, React Native mobile, and full-stack or offline desktop builds, scoped per project.
@@ -21,6 +21,7 @@ Dolonda builds websites, web apps, and mobile apps, recommending the simplest st
 - **Selected Work:**
   1. **Lorongsatu 21 POS** (*Client Work*, pilot) — Offline-first retail POS built with Electron, React, TypeScript, SQLite, Tailwind CSS, and Zustand, featuring a 7-screen WebP gallery.
   2. **Bali Villa Website** (*Concept Study*) — Editorial hospitality web experience built with React, TypeScript, and Tailwind CSS, featuring a code-rendered preview and interactive gallery modal.
+- **Languages:** English and Indonesian. The first visit follows the browser language (`id` → Indonesian, otherwise English); an EN/ID toggle in the navbar and mobile drawer persists the choice in `localStorage`, and `<html lang>`, the page title, and the meta description update with it.
 
 ---
 
@@ -32,6 +33,7 @@ Dolonda builds websites, web apps, and mobile apps, recommending the simplest st
 | **Language** | [TypeScript 5](https://www.typescriptlang.org/) | Strict mode type checking & domain interfaces |
 | **Build Tool** | [Vite 8](https://vite.dev/) | Fast HMR and static bundle generation (`dist/`) |
 | **Styling** | [Tailwind CSS 3](https://tailwindcss.com/) | Custom editorial tokens, hairline grids, closed 3-value radius scale (`full`, `xl`, `sm`) |
+| **Localization** | In-house typed content layer | EN/ID copy dictionaries, browser-language detection, persisted toggle, no i18n dependency |
 | **CMS** | [WordPress](https://wordpress.org/) | Build-and-handover only; hosting, plugin updates, and backups stay with the client |
 | **Typography** | [Geist](https://vercel.com/font) & Geist Mono | Single grotesque for display/body + mono for metadata |
 | **Color System** | Editorial Neutrals + Dual Accent | Warm canvas (`#FCFAF5`), pure white cards (`#FFFFFF`), charcoal ink (`#202020`), blue links (`#1D4ED8` / `#8FB0FF`), lime signature (`#C7F36B` on dark surfaces) |
@@ -44,7 +46,7 @@ Dolonda builds websites, web apps, and mobile apps, recommending the simplest st
 The project documentation serves as the single source of truth for design, engineering, and release history:
 
 - **[AGENTS.md](AGENTS.md):** Rules of engagement, engineering persona, design rules, and workflow standards.
-- **[CHANGELOG.md](CHANGELOG.md):** Chronological record of all releases and milestones using commit identifiers (currently at `0.6.0`).
+- **[CHANGELOG.md](CHANGELOG.md):** Chronological record of all releases and milestones using commit identifiers (currently at `0.7.0`).
 - **[docs/PRD.md](docs/PRD.md):** Product Requirements Document detailing user personas, functional specifications, and non-functional requirements.
 - **[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md):** Architectural decisions, component hierarchy, data flow, and trade-off analysis.
 - **[docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md):** Color tokens, contrast rules, Geist typography scales, layout grids, and closed radius system.
@@ -68,8 +70,9 @@ dolonda/
 │   ├── components/
 │   │   ├── layout/             # Navbar, MobileMenu, Footer
 │   │   ├── sections/           # Hero, SelectedWork, Services, About, TechStack, Contact
-│   │   └── ui/                 # ProjectCard, ProjectGallery (lightbox), ProjectPreviewMockup
-│   ├── data/                   # Typed static data (contact, navigation, projects, services, techStack)
+│   │   └── ui/                 # LanguageToggle, ProjectCard, ProjectGallery (lightbox), ProjectPreviewMockup
+│   ├── content/                # EN/ID copy dictionaries, typed SiteContent, LocaleProvider, project merge
+│   ├── data/                   # Structural data (contact endpoints, project assets: images, tech, ids)
 │   ├── styles/                 # Global stylesheet, font defaults, smooth scroll, reduced-motion rules
 │   ├── types/                  # Shared TypeScript interfaces
 │   ├── App.tsx                 # Single-page application root composition

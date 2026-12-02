@@ -5,6 +5,25 @@ Commit messages serve as the primary identifiers for each recorded entry.
 
 ---
 
+## [0.7.0] — 2026-12-02
+
+### Indonesian Localization (EN/ID)
+
+- **`feat(i18n): add English/Indonesian locale layer with auto-detect and EN/ID toggle`**
+  - **Details:** The site was English-only, which added friction for Indonesian SMBs and founders. All user-facing copy now lives in two typed dictionaries, and a locale provider selects one at runtime. No i18n library was added; the layer is a React context plus the content files.
+  - **Content model (`src/content/`):** `types.ts` defines `Locale` and a single `SiteContent` interface covering navigation, hero, work, services, about, tech, contact, footer, mobile menu, gallery UI, and ARIA labels. `en.ts` carries the existing English copy moved verbatim out of the components; `id.ts` carries the Indonesian version. `index.tsx` holds `locales`, `LocaleProvider`, `useContent()`, and `useLocale()`.
+  - **Locale behavior:** `detectLocale()` reads `localStorage['dolonda-locale']` first, then falls back to `navigator.languages` (an `id` prefix selects Indonesian, everything else English). Changing the locale persists the choice and updates `document.documentElement.lang`, `document.title`, and the meta description. Static OG/Twitter tags remain English because per-locale URLs are out of scope.
+  - **Toggle:** New `ui/LanguageToggle.tsx`, a two-segment EN/ID pill with `role="group"`, a localized `aria-label`, `aria-pressed` state, and the standard blue focus ring. It sits beside the desktop CTA and inside the mobile drawer.
+  - **Structural data:** `data/projectAssets.ts` is the single source for project ids, numbers, badges, technologies, images, and gallery sources. `getProjects(locale)` merges those assets with the per-locale `projects` copy. `data/contact.ts` now stores `whatsappNumber` and the WhatsApp prefill text moved into content, so the greeting is localized. `data/{projects,services,navigation,techStack}.ts` were deleted once their copy moved into `content/`.
+  - **Copy:** Indonesian keeps English technical terms where Indonesian developers and SMBs use them (React, WordPress, offline, build-and-handover), and the hero/drawer CTA reads "Konsultasi Gratis". The About essay renders the brand name in the darker medium weight in both languages, matching the pre-localization design.
+  - **Validation (anti-ai-slop skill, `misbahsy/anti-ai-slop`):** `sanitize.py` and `slopcheck.py` scored both dictionaries **99/100**; the only finding was the draft file's own H1, not site copy. An independent reviewer compared the Indonesian against the English original and returned **PASS**: no invented facts, no dropped caveats, 99% length retention. Four translation nits it raised ("effortless", "focused", "handoffs", "free-hosted") were corrected before release.
+  - **Known scope:** no per-locale routes, so search engines still see one English page. The `ProjectPreviewMockup` fake UI stays English because it depicts a fictional product.
+  - **Verified:** `npm run build` clean (0 TypeScript errors, 33 modules, 2.69 kB HTML, 5.38 kB gzip CSS, 61.51 kB gzip JS); `vite preview` returned HTTP 200.
+
+- **Release:** `package.json` and `package-lock.json` bumped `0.6.0` → `0.7.0`.
+
+---
+
 ## [0.6.0] — 2026-12-02
 
 ### Positioning, Copy & Social Preview

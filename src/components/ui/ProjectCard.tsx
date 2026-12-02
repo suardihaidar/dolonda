@@ -1,4 +1,5 @@
 import React from 'react';
+import { useContent } from '../../content';
 import { Project } from '../../types';
 import { ProjectPreviewMockup } from './ProjectPreviewMockup';
 
@@ -9,6 +10,7 @@ interface ProjectCardProps {
 }
 
 export const ProjectCard: React.FC<ProjectCardProps> = ({ project, index, onOpen }) => {
+  const { work } = useContent();
   const isEven = index % 2 === 0;
 
   return (
@@ -23,7 +25,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, index, onOpen
           <button
             type="button"
             onClick={() => onOpen(project)}
-            aria-label={`Open ${project.title} gallery`}
+            aria-label={work.openGalleryAria(project.title)}
             className="relative block h-full w-full text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-accent"
           >
             <div className="h-full w-full transition-transform duration-500 group-hover:scale-[1.015]">
@@ -79,7 +81,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, index, onOpen
 
           <div className="space-y-3 border-l-2 border-border-subtle pl-5">
             <p className="font-mono text-xs uppercase tracking-widest text-ink-subtle">
-              Engineering Approach
+              {work.engineeringLabel}
             </p>
             <p className="font-body text-sm leading-relaxed text-ink-muted">
               {project.architectureNote}
@@ -88,7 +90,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, index, onOpen
 
           <div className="space-y-3 border-t border-border-subtle pt-4">
             <div className="flex flex-wrap items-center gap-x-6 gap-y-1 font-mono text-xs">
-              <span className="text-ink-subtle">Role</span>
+              <span className="text-ink-subtle">{work.roleLabel}</span>
               <span className="font-medium text-ink">{project.role}</span>
             </div>
             <div className="flex flex-wrap gap-2">
@@ -106,7 +108,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, index, onOpen
               onClick={() => onOpen(project)}
               className="inline-flex items-center gap-2 border-b border-ink pb-0.5 font-mono text-xs uppercase tracking-widest text-ink transition-colors hover:border-blue-accent hover:text-blue-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-accent focus-visible:ring-offset-2 focus-visible:ring-offset-canvas rounded-sm"
             >
-              View gallery
+              {work.viewGallery}
               <span aria-hidden="true" className="text-ink-subtle">
                 {String(project.gallery.length).padStart(2, '0')} →
               </span>

@@ -1,31 +1,33 @@
 import React from 'react';
+import { useContent } from '../../content';
 
 export const Hero: React.FC = () => {
+  const { hero } = useContent();
+
   return (
     <section
       id="home"
       className="relative pt-12 sm:pt-20 md:pt-28 pb-24 sm:pb-32 md:pb-40 px-6 sm:px-8 md:px-12 max-w-container mx-auto w-full"
-      aria-label="Introduction & Overview"
+      aria-label={hero.aria}
     >
       {/* Micro-masthead: hairline row of geographic & identity metadata */}
       <div className="mb-12 sm:mb-16 flex items-center gap-3 font-mono text-xs tracking-widest uppercase text-ink-subtle border-b border-border-subtle pb-5">
-        <span className="text-ink font-semibold">Ardi</span>
+        <span className="text-ink font-semibold">{hero.mastheadName}</span>
         <span className="text-border-subtle">·</span>
-        <span>Indonesia · GMT+8</span>
+        <span>{hero.mastheadLocation}</span>
         <span className="text-border-subtle hidden sm:inline">·</span>
-        <span className="hidden sm:inline">Software Consultant &amp; Developer</span>
+        <span className="hidden sm:inline">{hero.mastheadRole}</span>
       </div>
 
       {/* Monumental display headline */}
       <div className="space-y-10 max-w-5xl">
         <h1 className="font-heading font-bold text-ink leading-[0.95] tracking-[-0.035em] text-[clamp(2.5rem,5.5vw,4.75rem)]">
-          I build and fix websites, web apps, and mobile apps.
+          {hero.headline}
         </h1>
 
         {/* Concise, honest bio */}
         <p className="font-body text-ink-muted text-lg sm:text-xl leading-relaxed max-w-2xl">
-          Over seven years of software engineering experience. I recommend what fits your problem
-          and budget: a static site, WordPress, React, React Native, or custom desktop software.
+          {hero.bio}
         </p>
 
         {/* Single primary CTA + plain-text secondary */}
@@ -34,7 +36,7 @@ export const Hero: React.FC = () => {
             href="#work"
             className="group inline-flex items-center gap-2.5 rounded-full bg-ink text-canvas font-heading font-bold text-sm px-7 py-4 hover:bg-ink/85 transition-all duration-200 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-accent focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
           >
-            View Selected Work
+            {hero.workCta}
             <svg
               className="w-4 h-4 transition-transform duration-200 group-hover:translate-y-0.5"
               fill="none"
@@ -51,17 +53,17 @@ export const Hero: React.FC = () => {
             href="#contact"
             className="font-body text-sm text-ink-muted underline underline-offset-4 decoration-border-subtle hover:text-ink hover:decoration-ink transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-accent focus-visible:ring-offset-2 focus-visible:ring-offset-canvas rounded-sm"
           >
-            Let's Talk →
+            {hero.talkCta}
           </a>
         </div>
 
         {/* Minimal status row */}
         <div className="pt-6 border-t border-border-subtle flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-sm text-ink-subtle">
-          <span>Available now</span>
-          <span>Remote · Worldwide</span>
-          <span className="text-ink-muted font-medium">
-            Websites · Web &amp; mobile apps · Frontend fixes
-          </span>
+          {hero.status.map((item, index) => (
+            <span key={item} className={index === 2 ? 'text-ink-muted font-medium' : undefined}>
+              {item}
+            </span>
+          ))}
         </div>
       </div>
     </section>

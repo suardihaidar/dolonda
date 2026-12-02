@@ -1,5 +1,7 @@
 import React, { useEffect, useRef } from 'react';
+import { useContent } from '../../content';
 import { NavItem } from '../../types';
+import { LanguageToggle } from '../ui/LanguageToggle';
 
 interface MobileMenuProps {
   isOpen: boolean;
@@ -8,6 +10,7 @@ interface MobileMenuProps {
 }
 
 export const MobileMenu: React.FC<MobileMenuProps> = ({ isOpen, onClose, items }) => {
+  const { menu } = useContent();
   const menuRef = useRef<HTMLDivElement>(null);
 
   // Close on Escape key
@@ -38,7 +41,7 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({ isOpen, onClose, items }
       id="mobile-navigation-menu"
       role="dialog"
       aria-modal="true"
-      aria-label="Mobile Navigation Menu"
+      aria-label={menu.dialogAria}
       className="fixed inset-0 z-50 md:hidden flex flex-col"
     >
       {/* Backdrop overlay */}
@@ -53,7 +56,7 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({ isOpen, onClose, items }
         ref={menuRef}
         className="relative z-10 w-full bg-canvas border-b border-border-subtle p-6 pt-24 shadow-xl flex flex-col gap-6"
       >
-        <nav className="flex flex-col space-y-4" aria-label="Mobile Navigation Links">
+        <nav className="flex flex-col space-y-4" aria-label={menu.navAria}>
           {items.map((item, index) => (
             <a
               key={item.href}
@@ -70,15 +73,18 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({ isOpen, onClose, items }
         </nav>
 
         <div className="pt-4 flex flex-col gap-3">
+          <div className="flex justify-center">
+            <LanguageToggle />
+          </div>
           <a
             href="#contact"
             onClick={onClose}
             className="w-full text-center py-3.5 px-6 rounded-full bg-ink text-canvas font-medium text-sm hover:bg-ink/90 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-accent"
           >
-            Let's Talk
+            {menu.talkCta}
           </a>
           <p className="font-mono text-xs text-center text-ink-subtle pt-2">
-            Software Consultant &amp; Developer · Ardi
+            {menu.tagline}
           </p>
         </div>
       </div>
