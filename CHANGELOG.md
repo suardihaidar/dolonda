@@ -5,6 +5,24 @@ Commit messages serve as the primary identifiers for each recorded entry.
 
 ---
 
+## [Unreleased]
+
+### Documentation & Domain Configuration
+
+- **`chore: update domain from dolonda.com to dolonda.my.id`**
+  - **Details:** Standardized the canonical brand domain across SEO metadata, crawler directives, project documentation, and task roadmaps from `dolonda.com` to `dolonda.my.id`.
+  - **Changes:**
+    - `index.html` — updated `rel="canonical"` and `og:url` to `https://dolonda.my.id`.
+    - `public/robots.txt` — updated `Sitemap:` URL to `https://dolonda.my.id/sitemap.xml`.
+    - `AGENTS.md`, `README.md`, `docs/PROJECT_BRIEF.md`, `docs/PRD.md`, `docs/ARCHITECTURE.md`, `docs/ANTI_SLOP_GUIDELINES.md`, `tasks/MVP.md`, and `tasks/BACKLOG.md` — replaced all `dolonda.com` domain, email (`hello@dolonda.my.id`), and subdomain references.
+  - **Verified:** 0 remaining `dolonda.com` matches; `npm run build` clean (`tsc && vite build`, 32 modules, 57.71 kB gzip JS, 5.32 kB gzip CSS).
+
+- **`32cb693`** — `docs: update README to match 0.5.0 state and repository structure`
+  - **Details:** Rewrote `README.md` to reflect the `0.5.0` codebase, replacing outdated MVP copy and deleted component references (`Container`, `Button`, `ServiceCard`, `TechBadge`, `src/assets/`).
+  - **Changes:** Documented **Lorongsatu 21 POS** (*Client Work*, pilot, 7 WebP captures) and **Bali Villa Website** (*Concept Study*), aligned capability titles with `src/data/services.ts`, updated the technology/palette summary (`Geist` & `Geist Mono`, `#FCFAF5`/`#FFFFFF`/`#202020`/`#1D4ED8`/`#C7F36B`, 3-value radius scale), and converted documentation links to repo-relative paths.
+
+---
+
 ## [0.5.0] — 2026-11-26
 
 ### Design System — Typography, Radius, Palette & Dead Code

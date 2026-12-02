@@ -2,7 +2,7 @@
 
 ## 1. Project Context & Mission
 
-**Dolonda** (`dolonda.com`) is a founder-led creative development brand founded by **Suardi (Ardi)**.
+**Dolonda** (`dolonda.my.id`) is a founder-led creative development brand founded by **Suardi (Ardi)**.
 - **Current positioning:** Independent Creative Developer.
 - **Future trajectory:** Small creative development studio.
 - **Core tagline:** *"Building thoughtful digital experiences."*
@@ -43,7 +43,7 @@ When interacting with this codebase and the founder, you operate in three concur
 - **Honest concept tagging:** Concept projects (e.g., *Bali Villa Website*, *SaaS Dashboard*) must be explicitly labeled as concept work, not commissioned client work.
 - **Direct founder attribution:** The website must make it obvious that clients work directly with Suardi. Do not refer to "our team" or "agency staff" in copy.
 - **Future-ready architecture:** The design and codebase must easily expand to multi-page or studio-style offerings in the future without an overhaul, but MVP remains a responsive single-page application.
-- **Placeholders:** Use clear placeholders for unconfirmed contact details (e.g., `mailto:hello@dolonda.com` placeholder, WhatsApp placeholder link).
+- **Placeholders:** Use clear placeholders for unconfirmed contact details (e.g., `mailto:hello@dolonda.my.id` placeholder, WhatsApp placeholder link).
 
 ### B. Development Workflow Rules
 - **Incremental execution only:** Never dump full application implementations or multi-section code in a single step. Implement section by section following the agreed stages.

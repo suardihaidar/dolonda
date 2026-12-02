@@ -2,7 +2,7 @@
 
 **Status:** Ready for Stage 2 Execution upon Founder Approval  
 **Target Delivery:** High-Polish Single-Page Portfolio & Business Website  
-**Deployment Target:** Cloudflare Pages (`dolonda.com`)  
+**Deployment Target:** Cloudflare Pages (`dolonda.my.id`)  
 
 ---
 
@@ -117,7 +117,7 @@
 - [x] **TASK-13: Implement Contact Section**
   - **Prerequisites:** TASK-12.
   - **Components:** `src/components/sections/Contact.tsx`.
-  - **Details:** Build high-impact contact banner inviting project inquiries. Provide clear placeholders for `hello@dolonda.com`, WhatsApp direct chat, LinkedIn, and GitHub. Include quick "Copy Email" interaction.
+  - **Details:** Build high-impact contact banner inviting project inquiries. Provide clear placeholders for `hello@dolonda.my.id`, WhatsApp direct chat, LinkedIn, and GitHub. Include quick "Copy Email" interaction.
   - **Acceptance Criteria:**
     - Prominent headline and friendly guidance.
     - Placeholders clearly labeled and functional.

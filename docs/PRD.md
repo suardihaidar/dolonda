@@ -1,7 +1,7 @@
 # Product Requirements Document (PRD) — Dolonda
 
 **Product Name:** Dolonda  
-**Live Target Domain:** dolonda.com  
+**Live Target Domain:** dolonda.my.id  
 **Founder:** Suardi (Ardi)  
 **Status:** MVP Specification  
 **Version:** 1.0.0  
@@ -158,7 +158,7 @@ Showcases two high-polish concept projects, clearly labeled as **Concept Project
 ### 5.7 Contact Section (`Contact`)
 - Prominent call-to-action encouraging collaboration on new projects or contract roles.
 - Direct contact options with explicit placeholders:
-  - Email: `hello@dolonda.com` (placeholder)
+  - Email: `hello@dolonda.my.id` (placeholder)
   - WhatsApp: Direct chat link placeholder with prefilled message
   - Social / Developer profiles: LinkedIn and GitHub placeholders
 - Reassuring copy highlighting direct founder communication and fast turnaround.

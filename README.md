@@ -2,7 +2,7 @@
 
 > *"Building thoughtful digital experiences."*
 
-**Dolonda** (`dolonda.com`) is the personal brand and portfolio website of **Suardi (Ardi)**, an independent creative developer with over seven years of professional software engineering experience.
+**Dolonda** (`dolonda.my.id`) is the personal brand and portfolio website of **Suardi (Ardi)**, an independent creative developer with over seven years of professional software engineering experience.
 
 Dolonda bridges disciplined frontend engineering with creative problem-solving, turning ideas into functional, responsive, and user-friendly digital products. Built as an independent developer practice, the brand and technical foundation are structured to evolve naturally into a boutique digital studio.
 
@@ -123,7 +123,7 @@ Dolonda builds as a static bundle for deployment on **Cloudflare Pages**:
    - **Build command:** `npm run build`
    - **Build output directory:** `dist`
 5. Click **Save and Deploy**.
-6. Set up your custom domain `dolonda.com` under **Custom domains**.
+6. Set up your custom domain `dolonda.my.id` under **Custom domains**.
 
 ---
 

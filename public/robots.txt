@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://dolonda.com/sitemap.xml
+Sitemap: https://dolonda.my.id/sitemap.xml

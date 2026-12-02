@@ -33,8 +33,8 @@ This document catalogs post-MVP enhancements, evolutionary milestones, and archi
 - [ ] **BACKLOG-04: Standalone Hosted Concept Project Demos**
   - **Category:** Frontend Polish
   - **Description:** Deploy live interactive preview subdomains for the concept projects:
-    - `bali-villa.dolonda.com` (Live responsive hospitality demo)
-    - `saas-preview.dolonda.com` (Live interactive dashboard with mock state, filters, and charts)
+    - `bali-villa.dolonda.my.id` (Live responsive hospitality demo)
+    - `saas-preview.dolonda.my.id` (Live interactive dashboard with mock state, filters, and charts)
 
 - [ ] **BACKLOG-05: Case Study Modal / Drawer Views**
   - **Category:** UX Feature

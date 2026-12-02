@@ -18,7 +18,7 @@ I have previous professional software engineering experience but have had a sign
 ## 2. Brand Identity
 
 **Brand name:** Dolonda  
-**Domain:** dolonda.com  
+**Domain:** dolonda.my.id  
 **Founder:** Suardi  
 **Short name:** Ardi  
 **Current positioning:** Independent Creative Developer  

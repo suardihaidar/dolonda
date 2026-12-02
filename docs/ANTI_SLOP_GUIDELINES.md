@@ -1,6 +1,6 @@
 # Anti-UI Slop Guidelines — Dolonda Design & Architecture Standard
 
-This document establishes the anti-slop visual and architectural guidelines for **Dolonda** (`dolonda.com`). It ensures that AI agents, design contributors, and developers reject generic, vibe-coded template clichés in favor of authentic, senior-level frontend craft.
+This document establishes the anti-slop visual and architectural guidelines for **Dolonda** (`dolonda.my.id`). It ensures that AI agents, design contributors, and developers reject generic, vibe-coded template clichés in favor of authentic, senior-level frontend craft.
 
 ---
 

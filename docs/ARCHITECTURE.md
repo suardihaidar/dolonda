@@ -229,7 +229,7 @@ One grotesque for headings and body mirrors x.ai's structure; x.ai's own display
 - Connect directly to the GitHub repository (`main` branch).
 - Automatic preview deployments for pull requests.
 - Zero server-side execution; 100% static asset serving from Cloudflare's 300+ global edge locations.
-- Custom domain configuration pointing `dolonda.com` to Cloudflare Pages CNAME with automated SSL.
+- Custom domain configuration pointing `dolonda.my.id` to Cloudflare Pages CNAME with automated SSL.
 
 ---
 
