@@ -11,13 +11,13 @@ export const TechStack: React.FC = () => {
       {/* Section header */}
       <div className="flex flex-col md:flex-row md:items-baseline justify-between gap-4 mb-16">
         <div className="space-y-2">
-          <span className="font-mono text-xs text-ink-subtle uppercase tracking-widest">04 / Technologies</span>
+          <span className="font-mono text-xs text-ink-subtle uppercase tracking-widest">04 / Stack</span>
           <h2 className="font-heading text-[clamp(2rem,4vw,3rem)] font-bold text-ink tracking-tight leading-tight">
-            Architectural Spectrum
+            Tools &amp; Stack
           </h2>
         </div>
         <p className="font-body text-sm text-ink-muted max-w-xs leading-relaxed text-left md:text-right">
-          A focused toolkit mastered through hands-on production work. No bloat; no gaps.
+          Tools and stack, selected by project requirements.
         </p>
       </div>
 
@@ -58,10 +58,9 @@ export const TechStack: React.FC = () => {
         ))}
       </div>
 
-      {/* Zero-bloat philosophy — inline footnote, not a banner */}
+      {/* Zero-bloat philosophy: inline footnote, not a banner */}
       <p className="mt-8 font-mono text-xs text-ink-subtle border-t border-border-subtle pt-6">
-        Clean web standards and strict TypeScript over heavy component suites. Every tool is backed by
-        day-to-day production proficiency. — Zero Bloat · Edge Optimised
+        Clean web standards and strict TypeScript over heavy component suites.
       </p>
     </section>
   );

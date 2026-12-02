@@ -19,14 +19,14 @@ export const Footer: React.FC = () => {
               href="#home"
               onClick={scrollToTop}
               className="group inline-flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-accent rounded-sm py-1"
-              aria-label="Dolonda — Return to Top"
+              aria-label="Dolonda: Return to Top"
             >
               <span className="font-heading text-3xl font-bold tracking-tight text-ink group-hover:text-ink/80 transition-colors">
                 Dolonda
               </span>
             </a>
             <p className="font-body text-sm sm:text-base text-ink-muted leading-relaxed">
-              Building thoughtful digital experiences. Founder-led creative development by Ardi.
+              Right-sized websites and apps by Ardi.
             </p>
           </div>
 
@@ -62,7 +62,7 @@ export const Footer: React.FC = () => {
           <div className="flex items-center gap-6">
             <span>Connect:</span>
             <a
-              href={contactDetails.githubPlaceholder}
+              href={contactDetails.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="hover:text-ink transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-accent rounded-sm"
@@ -70,7 +70,7 @@ export const Footer: React.FC = () => {
               GitHub ↗
             </a>
             <a
-              href={contactDetails.linkedinPlaceholder}
+              href={contactDetails.linkedinUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="hover:text-ink transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-accent rounded-sm"
@@ -86,7 +86,7 @@ export const Footer: React.FC = () => {
           </div>
 
           <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-6">
-            <span>Designed & Built with React, TypeScript & Tailwind</span>
+            <span>Built with React, TypeScript &amp; Tailwind CSS</span>
             <span>© 2026 Dolonda. All rights reserved.</span>
           </div>
         </div>

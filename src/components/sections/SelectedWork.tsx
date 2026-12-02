@@ -24,8 +24,7 @@ export const SelectedWork: React.FC = () => {
           </h2>
         </div>
         <p className="font-body text-sm text-ink-muted max-w-sm leading-relaxed">
-          Client work and concept studies — frontend architecture, design-to-code craft, and
-          responsive user experience.
+          Client work and concept studies across desktop and web interfaces.
         </p>
       </div>
 
@@ -38,8 +37,8 @@ export const SelectedWork: React.FC = () => {
 
       {/* Authenticity footnote — inline text, not a banner card */}
       <p className="mt-12 font-mono text-xs text-ink-subtle border-t border-border-subtle pt-6">
-        Concept studies are self-initiated explorations of technical architecture and responsive
-        discipline, not commissioned client work. — Ardi, {new Date().getFullYear()}
+        Concept studies are self-initiated explorations of layout and frontend architecture, not
+        commissioned client work. (Ardi, {new Date().getFullYear()})
       </p>
 
       {activeProject && (

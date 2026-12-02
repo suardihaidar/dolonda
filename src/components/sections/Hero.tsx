@@ -7,32 +7,25 @@ export const Hero: React.FC = () => {
       className="relative pt-12 sm:pt-20 md:pt-28 pb-24 sm:pb-32 md:pb-40 px-6 sm:px-8 md:px-12 max-w-container mx-auto w-full"
       aria-label="Introduction & Overview"
     >
-      {/* Micro-masthead — hairline row of geographic & identity metadata */}
+      {/* Micro-masthead: hairline row of geographic & identity metadata */}
       <div className="mb-12 sm:mb-16 flex items-center gap-3 font-mono text-xs tracking-widest uppercase text-ink-subtle border-b border-border-subtle pb-5">
         <span className="text-ink font-semibold">Ardi</span>
         <span className="text-border-subtle">·</span>
-        <span>Indonesia · GMT+7</span>
+        <span>Indonesia · GMT+8</span>
         <span className="text-border-subtle hidden sm:inline">·</span>
-        <span className="hidden sm:inline">Independent Creative Developer</span>
+        <span className="hidden sm:inline">Software Consultant &amp; Developer</span>
       </div>
 
       {/* Monumental display headline */}
       <div className="space-y-10 max-w-5xl">
-        <h1
-          className="font-heading font-bold text-ink leading-[0.95] tracking-[-0.035em] text-[clamp(3.25rem,8vw,7rem)]"
-        >
-          Building thoughtful{' '}
-          <span className="relative inline-block">
-            digital
-          </span>{' '}
-          experiences
+        <h1 className="font-heading font-bold text-ink leading-[0.95] tracking-[-0.035em] text-[clamp(2.5rem,5.5vw,4.75rem)]">
+          I build and fix websites, web apps, and mobile apps.
         </h1>
 
         {/* Concise, honest bio */}
         <p className="font-body text-ink-muted text-lg sm:text-xl leading-relaxed max-w-2xl">
-          I'm <span className="text-ink font-medium">Ardi</span> — an independent creative developer
-          with over seven years of software engineering experience. I build responsive, production-ready
-          websites and web applications where clean architecture meets meticulous visual craft.
+          Over seven years of software engineering experience. I recommend what fits your problem
+          and budget: a static site, WordPress, React, React Native, or custom desktop software.
         </p>
 
         {/* Single primary CTA + plain-text secondary */}
@@ -64,9 +57,11 @@ export const Hero: React.FC = () => {
 
         {/* Minimal status row */}
         <div className="pt-6 border-t border-border-subtle flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-sm text-ink-subtle">
-          <span>Available for new engagements</span>
+          <span>Available now</span>
           <span>Remote · Worldwide</span>
-          <span className="text-ink-muted font-medium">React · TypeScript · Tailwind CSS</span>
+          <span className="text-ink-muted font-medium">
+            Websites · Web &amp; mobile apps · Frontend fixes
+          </span>
         </div>
       </div>
     </section>

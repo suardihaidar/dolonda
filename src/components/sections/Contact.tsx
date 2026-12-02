@@ -31,18 +31,18 @@ export const Contact: React.FC = () => {
 
         {/* Availability status */}
         <div className="font-mono text-xs uppercase tracking-wider text-lime-accent">
-          Open for Q1 / Q2 Engagements · Remote Worldwide
+          Available now · Remote worldwide
         </div>
 
         {/* Monumental display headline */}
         <h2 className="font-heading font-bold text-canvas leading-[0.95] tracking-[-0.035em] text-[clamp(2.5rem,6vw,5.5rem)]">
-          Let's build something<br className="hidden sm:inline" /> exceptional
+          Need help with a website or app?
         </h2>
 
         {/* Supporting sentence */}
         <p className="font-body text-canvas/75 text-base sm:text-lg leading-relaxed max-w-xl">
-          Have an upcoming project, need reliable frontend collaboration, or want to refine an
-          existing interface? Start with an email or a WhatsApp message.
+          Tell me what you need built or fixed, and I will suggest a practical scope and timeline
+          by email or WhatsApp.
         </p>
 
         {/* Primary contact actions */}
@@ -72,7 +72,7 @@ export const Contact: React.FC = () => {
 
           {/* WhatsApp */}
           <a
-            href={contactDetails.whatsappPlaceholder}
+            href={contactDetails.whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-3 rounded-full font-heading font-bold text-canvas border border-canvas/20 px-6 py-4 hover:border-canvas/60 hover:bg-canvas/5 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-accent focus-visible:ring-offset-2 focus-visible:ring-offset-ink text-sm sm:text-base"
@@ -87,10 +87,10 @@ export const Contact: React.FC = () => {
         {/* Footer metadata row */}
         <div className="pt-8 border-t border-canvas/10 flex flex-wrap items-center justify-between gap-4 font-mono text-xs text-canvas/60">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-            <span>Indonesia · GMT+7</span>
+            <span>Indonesia · GMT+8</span>
             <span>·</span>
             <a
-              href={contactDetails.githubPlaceholder}
+              href={contactDetails.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="hover:text-canvas transition-colors underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-accent rounded-sm"
@@ -98,7 +98,7 @@ export const Contact: React.FC = () => {
               GitHub ↗
             </a>
             <a
-              href={contactDetails.linkedinPlaceholder}
+              href={contactDetails.linkedinUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="hover:text-canvas transition-colors underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-accent rounded-sm"

@@ -28,6 +28,7 @@ export interface Project {
 export interface ServiceItem {
   number: string;
   title: string;
+  price: string;
   description: string;
   deliverables: string[];
 }
@@ -40,8 +41,8 @@ export interface TechPillar {
 
 export interface ContactInfo {
   email: string;
-  whatsappPlaceholder: string;
-  linkedinPlaceholder: string;
-  githubPlaceholder: string;
+  whatsappUrl: string;
+  linkedinUrl: string;
+  githubUrl: string;
   location: string;
 }

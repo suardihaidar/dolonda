@@ -1,23 +1,23 @@
-# Dolonda — Founder-Led Creative Development
+# Dolonda — Websites and apps by Ardi
 
-> *"Building thoughtful digital experiences."*
+> *"Right-sized websites and apps."*
 
-**Dolonda** (`dolonda.my.id`) is the personal brand and portfolio website of **Suardi (Ardi)**, an independent creative developer with over seven years of professional software engineering experience.
+**Dolonda** (`dolonda.my.id`) is the personal brand and portfolio website of **Suardi (Ardi)**, an independent software consultant and developer with over seven years of professional software engineering experience.
 
-Dolonda bridges disciplined frontend engineering with creative problem-solving, turning ideas into functional, responsive, and user-friendly digital products. Built as an independent developer practice, the brand and technical foundation are structured to evolve naturally into a boutique digital studio.
+Dolonda builds websites, web apps, and mobile apps, recommending the simplest stack that fits the problem and budget, from static pages and WordPress to React, React Native, and offline desktop software. Built as an independent practice, the technical foundation is structured to evolve naturally into a small development studio.
 
 ---
 
 ## 🚀 Project Overview
 
 - **Founder:** Suardi (Ardi)
-- **Current Positioning:** Independent Creative Developer (Remote Worldwide · Indonesia, GMT+7)
+- **Current Positioning:** Software Consultant & Developer (Remote Worldwide · Indonesia, GMT+8)
 - **Future Direction:** Small Creative Development Studio
-- **Version:** `0.5.0`
+- **Version:** `0.6.0`
 - **Core Capabilities (`Services`):**
-  1. **Website Architecture & Development** — From blank canvas to deployed production site: landing pages, business websites, mobile-first layouts, SEO fundamentals.
-  2. **React & TypeScript Engineering** — Figma-to-code implementation, component systems, state management, UI integration.
-  3. **UI Triage & Craft Elevation** — Responsive fixes, CSS architecture, interaction polish, UX refinements.
+  1. **Websites & Landing Pages** (*From $100*) — Static pages on free Cloudflare Pages hosting, or WordPress when the client needs to edit content. WordPress work is build-and-handover: hosting, plugin updates, and backups stay with the client.
+  2. **React, React Native & Figma-to-Code** (*From $150*) — Figma-to-code, React web apps, React Native mobile, and full-stack or offline desktop builds, scoped per project.
+  3. **Fix My Frontend** (*From $100*) — Responsive fixes, CSS cleanup, form validation, and UX refinements for existing sites and apps.
 - **Selected Work:**
   1. **Lorongsatu 21 POS** (*Client Work*, pilot) — Offline-first retail POS built with Electron, React, TypeScript, SQLite, Tailwind CSS, and Zustand, featuring a 7-screen WebP gallery.
   2. **Bali Villa Website** (*Concept Study*) — Editorial hospitality web experience built with React, TypeScript, and Tailwind CSS, featuring a code-rendered preview and interactive gallery modal.
@@ -32,6 +32,7 @@ Dolonda bridges disciplined frontend engineering with creative problem-solving, 
 | **Language** | [TypeScript 5](https://www.typescriptlang.org/) | Strict mode type checking & domain interfaces |
 | **Build Tool** | [Vite 8](https://vite.dev/) | Fast HMR and static bundle generation (`dist/`) |
 | **Styling** | [Tailwind CSS 3](https://tailwindcss.com/) | Custom editorial tokens, hairline grids, closed 3-value radius scale (`full`, `xl`, `sm`) |
+| **CMS** | [WordPress](https://wordpress.org/) | Build-and-handover only; hosting, plugin updates, and backups stay with the client |
 | **Typography** | [Geist](https://vercel.com/font) & Geist Mono | Single grotesque for display/body + mono for metadata |
 | **Color System** | Editorial Neutrals + Dual Accent | Warm canvas (`#FCFAF5`), pure white cards (`#FFFFFF`), charcoal ink (`#202020`), blue links (`#1D4ED8` / `#8FB0FF`), lime signature (`#C7F36B` on dark surfaces) |
 | **Deployment** | [Cloudflare Pages](https://pages.cloudflare.com/) | Global edge CDN static hosting |
@@ -43,7 +44,7 @@ Dolonda bridges disciplined frontend engineering with creative problem-solving, 
 The project documentation serves as the single source of truth for design, engineering, and release history:
 
 - **[AGENTS.md](AGENTS.md):** Rules of engagement, engineering persona, design rules, and workflow standards.
-- **[CHANGELOG.md](CHANGELOG.md):** Chronological record of all releases and milestones using commit identifiers (currently at `0.5.0`).
+- **[CHANGELOG.md](CHANGELOG.md):** Chronological record of all releases and milestones using commit identifiers (currently at `0.6.0`).
 - **[docs/PRD.md](docs/PRD.md):** Product Requirements Document detailing user personas, functional specifications, and non-functional requirements.
 - **[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md):** Architectural decisions, component hierarchy, data flow, and trade-off analysis.
 - **[docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md):** Color tokens, contrast rules, Geist typography scales, layout grids, and closed radius system.
@@ -60,6 +61,7 @@ The project documentation serves as the single source of truth for design, engin
 dolonda/
 ├── public/                     # Static assets served directly
 │   ├── work/                   # WebP screenshots for Lorongsatu 21 POS (7 captures)
+│   ├── og-image.png            # 1200×630 social preview card
 │   ├── favicon.svg             # Brand favicon
 │   └── robots.txt              # Crawler directives
 ├── src/

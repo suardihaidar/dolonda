@@ -13,11 +13,11 @@ export const Services: React.FC = () => {
         <div className="space-y-2">
           <span className="font-mono text-xs text-ink-subtle uppercase tracking-widest">02 / Services</span>
           <h2 className="font-heading text-[clamp(2rem,4vw,3rem)] font-bold text-ink tracking-tight leading-tight">
-            Focused Capabilities
+            How I Can Help
           </h2>
         </div>
         <p className="font-mono text-xs text-ink-subtle self-end">
-          Direct collaboration · No subcontracting
+          Direct collaboration with Ardi · No subcontracting
         </p>
       </div>
 
@@ -38,6 +38,7 @@ export const Services: React.FC = () => {
               <h3 className="font-heading text-xl sm:text-2xl font-bold text-ink tracking-tight leading-snug group-hover:text-blue-accent transition-colors duration-200">
                 {service.title}
               </h3>
+              <p className="font-mono text-xs text-ink-muted mt-2">{service.price}</p>
             </div>
 
             {/* Description */}
@@ -64,7 +65,7 @@ export const Services: React.FC = () => {
 
       {/* Footer note — inline, not a banner box */}
       <p className="mt-10 font-body text-sm text-ink-muted">
-        Have a unique frontend challenge or a Figma file to implement?{' '}
+        Have a Figma file, a WordPress site, or a frontend bug?{' '}
         <a
           href="#contact"
           className="text-ink font-medium underline underline-offset-4 decoration-border-subtle hover:decoration-ink transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-accent focus-visible:ring-offset-2 focus-visible:ring-offset-canvas rounded-sm"

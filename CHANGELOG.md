@@ -5,7 +5,24 @@ Commit messages serve as the primary identifiers for each recorded entry.
 
 ---
 
-## [Unreleased]
+## [0.6.0] — 2026-12-02
+
+### Positioning, Copy & Social Preview
+
+- **`feat(site): reposition as a problem-first software consultant`**
+  - **Details:** The site previously read as a React/TypeScript specialist, which narrowed the offer. Copy now leads with the problem and budget, then names the stack: static pages and WordPress first, React, React Native, and offline desktop software when the project needs it. Services gained starting prices in USD and a scoped WordPress boundary.
+  - **Services (`data/services.ts`, `Services.tsx`):** Replaced the three capability rows with **Websites & Landing Pages (From $100)**, **React, React Native & Figma-to-Code (From $150)**, and **Fix My Frontend (From $100)**. `ServiceItem` gained a `price` field, rendered as a mono line under each title. WordPress is explicitly **build-and-handover**: hosting, plugin updates, and backups stay with the client. Section heading changed to "How I Can Help".
+  - **Hero:** Tool-agnostic headline "I build and fix websites, web apps, and mobile apps." with a consultant subhead, "Available now", GMT+8, and a stack-neutral status row. Display clamp lowered from `8vw/7rem` to `6.5vw/5.5rem` so the longer headline keeps the subhead and CTAs above the fold.
+  - **About:** Replaced the agency-style narrative and the three "Working Principles" paragraphs with a grounded founder essay: smallest stack first, WordPress or static when it fits, strict TypeScript when React is needed, no handoffs. Background table consolidated to Experience, Focus, Location, Languages.
+  - **Selected Work:** POS copy now opens with the business outcome (offline sales, visible cash differences at shift end) before the technical notes. Bali Villa copy split back into `description` (concept and booking intent) and `architectureNote` (mobile-first grid).
+  - **Tech Stack (`data/techStack.ts`):** Rebuilt the three pillars as **Web, CMS & Styling**, **Apps, State & Build**, and **Desktop, Storage & Hosting** so WordPress, Cloudflare Pages, Electron, SQLite, and Zustand have an honest home. Heading changed to "Tools & Stack"; the "every tool backed by day-to-day production proficiency" claim was removed.
+  - **Contact & Footer:** Availability "Open for Q1 / Q2 Engagements" → "Available now"; headline → "Need help with a website or app?"; GMT+7 → GMT+8. Footer statement → "Right-sized websites and apps by Ardi."
+  - **Types & data:** `ContactInfo` fields renamed `whatsappPlaceholder` / `linkedinPlaceholder` / `githubPlaceholder` → `whatsappUrl` / `linkedinUrl` / `githubUrl` (the URLs are real, not placeholders). Prose em dashes removed across section copy, headings, footnotes, and ARIA labels.
+  - **Social preview:** Added `public/og-image.png` (1200×630) built from the site palette and the real Lorongsatu 21 POS capture, with `og:image`, `og:image:width/height/alt`, and `twitter:image` wired in `index.html` using absolute URLs. Page title and meta description rewritten.
+  - **Mobile menu:** While the drawer is open the header now sits above it (`z-[60]` vs the drawer's `z-50`), so the animated hamburger-to-X toggle is visible and clickable instead of being painted under the overlay. Drawer footer updated to "Software Consultant & Developer".
+  - **Verified:** `npm run build` clean (0 TypeScript errors, 32 modules, 2.69 kB HTML, 5.33 kB gzip CSS, 57.19 kB gzip JS). OG PNG confirmed 1200×630.
+
+- **Release:** `package.json` and `package-lock.json` bumped `0.5.0` → `0.6.0`.
 
 ### Documentation & Domain Configuration
 

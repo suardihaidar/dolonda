@@ -18,7 +18,7 @@ export const Navbar: React.FC = () => {
   return (
     <>
       <header
-        className={`sticky top-0 z-40 w-full transition-all duration-200 ${
+        className={`sticky top-0 ${isMobileMenuOpen ? 'z-[60]' : 'z-40'} w-full transition-all duration-200 ${
           isScrolled
             ? 'bg-canvas/90 backdrop-blur-md border-b border-border-subtle shadow-sm'
             : 'bg-transparent border-b border-transparent'
@@ -42,7 +42,7 @@ export const Navbar: React.FC = () => {
               });
             }}
             className="group flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-accent rounded-sm py-1"
-            aria-label="Dolonda — Home"
+            aria-label="Dolonda: Home"
           >
             <span className="font-heading text-2xl font-bold tracking-tight text-ink group-hover:text-ink/80 transition-colors">
               Dolonda

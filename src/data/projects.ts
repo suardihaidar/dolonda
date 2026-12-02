@@ -9,10 +9,10 @@ export const projects: Project[] = [
     badgeLabel: 'Client Work',
     badgeTone: 'commissioned',
     description:
-      'An offline-first desktop point of sale for a retail store selling clothing, stationery, and photocopy services. The cashiers are not technical users, so the interface is built around large targets, keyboard-driven checkout, and hardware that works without an internet connection. Currently in pilot with the store.',
+      'Cashiers can ring up sales without an internet connection, and any cash difference shows up clearly when a shift ends. Built for a retail store selling clothing, stationery, and photocopy services, the interface uses large click targets, keyboard-driven checkout, and a setup that works offline because cashiers are not technical users. Currently in pilot with the store.',
     role: 'Architecture & Full-Stack Development',
     architectureNote:
-      'The renderer never touches the database. All SQLite access is confined to the Electron main process and exposed to React through a typed context bridge across twelve IPC namespaces, so the UI has no direct path to the file system. Money is stored as integer cents to eliminate floating-point drift, and shift close uses a blind count: the cashier enters physical cash before the system reveals the expected total, making discrepancies observable rather than self-reportable.',
+      'The UI renderer has no direct access to the database. All SQLite reads and writes stay inside the Electron main process, exposed to React through a typed context bridge across twelve IPC namespaces. Prices and totals are stored as integer cents to prevent rounding drift, and shift close uses a blind count where the cashier enters physical cash before seeing the expected total.',
     technologies: [
       'Electron',
       'React',
@@ -36,7 +36,7 @@ export const projects: Project[] = [
       },
       {
         label: 'Pembayaran Berhasil',
-        caption: 'Receipt preview and print step — the sale is already committed locally.',
+        caption: 'Receipt preview and print step. The sale is already committed locally.',
         src: '/work/lorongsatu21-4.webp',
       },
       {
@@ -69,10 +69,10 @@ export const projects: Project[] = [
     badgeLabel: 'Concept Study',
     badgeTone: 'concept',
     description:
-      'A serene digital presence for a fictional Bali boutique villa. The challenge: express warmth and locality without resorting to generic stock imagery tropes or bloated carousels.',
+      'A website concept for a fictional boutique villa in Bali, placing booking actions where they earn their place in the layout instead of repeating them across the page.',
     role: 'Design & Frontend Development',
     architectureNote:
-      'Built on a mobile-first grid that scales from a single-column portrait view to a full editorial spread at viewport widths above 1024px. Reservation touchpoints are contextually placed rather than globally repeated — every CTA earns its position in the layout.',
+      'Built on a mobile-first grid that scales from a single column on phones to an editorial layout above 1024px.',
     technologies: ['React', 'TypeScript', 'Tailwind CSS'],
     gallery: [
       {
