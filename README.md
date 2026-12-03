@@ -21,7 +21,7 @@ Dolonda builds websites, web apps, and mobile apps, recommending the simplest st
 - **Selected Work:**
   1. **Lorongsatu 21 POS** (*Client Work*, pilot) — Offline-first retail POS built with Electron, React, TypeScript, SQLite, Tailwind CSS, and Zustand, featuring a 7-screen WebP gallery.
   2. **Bali Villa Website** (*Concept Study*) — Editorial hospitality web experience built with Astro, React, TypeScript, and Lottie, with a 3-screen WebP gallery, an animated hero, a non-submitting enquiry prototype, and a “View live site” link to the deployed build.
-- **Languages:** English and Indonesian. The first visit follows the browser language (`id` → Indonesian, otherwise English); an EN/ID toggle in the navbar and mobile drawer persists the choice in `localStorage`, and `<html lang>`, the page title, and the meta description update with it.
+- **Languages:** English and Indonesian. The first visit follows the browser language (`id` → Indonesian, otherwise English); an EN/ID toggle in the navbar and mobile drawer persists the choice in `localStorage`, and `<html lang>`, the page title, and the meta description update with it. The Indonesian locale shows local rupiah rates (from Rp 750.000 / Rp 1.500.000 / Rp 500.000); English shows USD.
 
 ---
 

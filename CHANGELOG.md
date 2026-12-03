@@ -17,6 +17,15 @@ Commit messages serve as the primary identifiers for each recorded entry.
   - **Dead code:** Deleted `ui/ProjectPreviewMockup.tsx`. Removed its fallback branch in `ProjectCard`, the `mockup` branch and `ShotPlaceholder` in `ProjectGallery`, the now-unused `capturePending` / `screenSlot` / `interfacePreview` strings in `en.ts`, `id.ts`, and `content/types.ts`, and the `mockup` flags. `Project.previewImage` and `ProjectShot.src` are now required, and `ProjectShot.mockup` is gone; a future project without a capture fails the type check instead of silently rendering filler.
   - **Verified:** `npm run build` clean (0 TypeScript errors, 33 modules, 2.69 kB HTML, 5.09 kB gzip CSS, 60.35 kB gzip JS).
 
+### Indonesian Pricing & Consultation CTA
+
+- **`feat(i18n): localize Indonesian service pricing and consultation CTA`**
+  - **Details:** The Indonesian dictionary reused the USD prices from English, which reads as an international rate to local clients. Service prices are now stated in rupiah for the Indonesian locale, with a visible note that these are Indonesian-client rates so the EN/ID gap reads as deliberate policy rather than a pricing error.
+  - **Prices (`id.ts`):** Websites & Landing Pages `Mulai Rp 750.000`, React / React Native / Figma-to-Code `Mulai Rp 1.500.000`, Fix My Frontend `Mulai Rp 500.000`. The English locale keeps `$100` / `$150` / `$100`.
+  - **Explanation:** The services note now reads `Kolaborasi langsung dengan Ardi · Tarif klien Indonesia · Tanpa subkontrak`, so switching language does not look like the offer changed at random.
+  - **CTA:** Services footer link changed `Bahas langsung →` → `Konsultasikan sekarang, GRATIS →`.
+  - **Verified:** `npm run build` clean (0 TypeScript errors, 33 modules, 2.69 kB HTML, 5.09 kB gzip CSS, 60.39 kB gzip JS).
+
 - **Release:** `package.json` and `package-lock.json` bumped `0.8.0` → `0.9.0`.
 
 ---

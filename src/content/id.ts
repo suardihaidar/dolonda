@@ -123,14 +123,14 @@ export const id: SiteContent = {
     aria: 'Layanan dan Penawaran Utama',
     label: '02 / Layanan',
     title: 'Yang Bisa Saya Bantu',
-    note: 'Kolaborasi langsung dengan Ardi · Tanpa subkontrak',
+    note: 'Kolaborasi langsung dengan Ardi · Tarif klien Indonesia · Tanpa subkontrak',
     footerQuestion: 'Punya file Figma, situs WordPress, atau bug frontend?',
-    footerLink: 'Bahas langsung →',
+    footerLink: 'Konsultasikan sekarang, GRATIS →',
     items: [
       {
         number: '01',
         title: 'Website & Landing Page',
-        price: 'Mulai $100',
+        price: 'Mulai Rp 750.000',
         description:
           'Situs bisnis dan landing page cepat yang dibuat agar biaya operasional tetap rendah. Halaman statis bisa di-deploy gratis di Cloudflare Pages; WordPress jika Anda perlu mengedit konten sendiri. Pekerjaan WordPress bersifat build-and-handover: hosting, pembaruan plugin, dan backup tetap ada pada Anda atau penyedia host. Tanpa React kecuali situs memang membutuhkannya.',
         deliverables: ['Landing page', 'Pembuatan WordPress', 'Situs statis Cloudflare', 'Dasar SEO'],
@@ -138,7 +138,7 @@ export const id: SiteContent = {
       {
         number: '02',
         title: 'React, React Native & Figma-to-Code',
-        price: 'Mulai $150',
+        price: 'Mulai Rp 1.500.000',
         description:
           'Desain Figma diubah menjadi kode frontend yang rapi, penambahan fitur di aplikasi React atau aplikasi mobile React Native, dan aplikasi full-stack atau desktop offline khusus saat software siap pakai tidak cukup. Proyek yang lebih besar ditentukan ruang lingkupnya per proyek.',
         deliverables: ['Figma-to-code', 'Web app React', 'Mobile React Native', 'Pengembangan full-stack'],
@@ -146,7 +146,7 @@ export const id: SiteContent = {
       {
         number: '03',
         title: 'Perbaiki Frontend Saya',
-        price: 'Mulai $100',
+        price: 'Mulai Rp 500.000',
         description:
           'Sprint perbaikan bug yang terfokus untuk website dan web app yang sudah ada. Tata letak mobile yang rusak, CSS yang tumpang tindih, dan bug interaksi diselesaikan agar antarmuka Anda berjalan dengan andal.',
         deliverables: ['Perbaikan responsif', 'Pembersihan CSS', 'Validasi form', 'Penyempurnaan UX'],
