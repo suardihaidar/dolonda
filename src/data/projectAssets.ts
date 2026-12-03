@@ -3,8 +3,9 @@ export interface ProjectAsset {
   number: string;
   badgeTone: 'concept' | 'commissioned';
   technologies: string[];
-  previewImage?: string;
-  gallery: { src?: string; mockup?: boolean }[];
+  url?: string;
+  previewImage: string;
+  gallery: { src: string }[];
 }
 
 export const projectAssets: ProjectAsset[] = [
@@ -28,7 +29,13 @@ export const projectAssets: ProjectAsset[] = [
     id: 'bali-villa',
     number: '02',
     badgeTone: 'concept',
-    technologies: ['React', 'TypeScript', 'Tailwind CSS'],
-    gallery: [{ mockup: true }, {}, {}],
+    technologies: ['Astro', 'React', 'TypeScript', 'Lottie'],
+    url: 'https://asmara-villa.suardihaidar22.workers.dev/',
+    previewImage: '/work/asmara-hero.webp',
+    gallery: [
+      { src: '/work/asmara-hero.webp' },
+      { src: '/work/asmara-stay.webp' },
+      { src: '/work/asmara-enquiry.webp' },
+    ],
   },
 ];

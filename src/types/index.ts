@@ -6,8 +6,7 @@ export interface NavItem {
 export interface ProjectShot {
   label: string;
   caption?: string;
-  src?: string;
-  mockup?: boolean;
+  src: string;
 }
 
 export interface Project {
@@ -21,7 +20,8 @@ export interface Project {
   role: string;
   architectureNote: string;
   technologies: string[];
-  previewImage?: string;
+  url?: string;
+  previewImage: string;
   gallery: ProjectShot[];
 }
 

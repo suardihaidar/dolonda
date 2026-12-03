@@ -1,7 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useContent } from '../../content';
-import { Project, ProjectShot } from '../../types';
-import { ProjectPreviewMockup } from './ProjectPreviewMockup';
+import { Project } from '../../types';
 
 interface ProjectGalleryProps {
   project: Project;
@@ -42,34 +41,6 @@ const GalleryImage: React.FC<{ src: string; alt: string }> = ({ src, alt }) => {
         }`}
       />
     </>
-  );
-};
-
-const ShotPlaceholder: React.FC<{ projectTitle: string; shot: ProjectShot; index: number }> = ({
-  projectTitle,
-  shot,
-  index,
-}) => {
-  const { work } = useContent();
-
-  return (
-    <div className="flex h-full w-full select-none flex-col justify-between bg-canvas-subtle p-6 sm:p-10">
-      <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-widest text-ink-subtle">
-        <span>{work.screenSlot(String(index + 1).padStart(2, '0'))}</span>
-        <span>{work.capturePending}</span>
-      </div>
-      <div className="space-y-3">
-        <p className="font-mono text-[10px] uppercase tracking-widest text-ink-subtle">
-          {work.interfacePreview}
-        </p>
-        <p className="font-heading text-2xl font-bold leading-tight tracking-tight text-ink sm:text-4xl">
-          {shot.label}
-        </p>
-      </div>
-      <div className="border-t border-border-subtle pt-4 font-mono text-[10px] uppercase tracking-widest text-ink-subtle">
-        {projectTitle}
-      </div>
-    </div>
   );
 };
 
@@ -174,15 +145,7 @@ export const ProjectGallery: React.FC<ProjectGalleryProps> = ({ project, onClose
 
         <div className="relative min-h-0 flex-1">
           <div className="relative h-full w-full overflow-hidden border border-border-subtle bg-canvas-subtle">
-            {shot.src ? (
-              <GalleryImage key={index} src={shot.src} alt={shot.label} />
-            ) : shot.mockup ? (
-              <div className="h-full w-full p-4 sm:p-8">
-                <ProjectPreviewMockup projectId={project.id} />
-              </div>
-            ) : (
-              <ShotPlaceholder projectTitle={project.title} shot={shot} index={index} />
-            )}
+            <GalleryImage key={index} src={shot.src} alt={shot.label} />
           </div>
 
           {count > 1 && (

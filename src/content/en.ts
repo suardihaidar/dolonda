@@ -43,6 +43,7 @@ export const en: SiteContent = {
     engineeringLabel: 'Engineering Approach',
     roleLabel: 'Role',
     viewGallery: 'View gallery',
+    viewLive: 'View live site',
     openGalleryAria: (title) => `Open ${title} gallery`,
     galleryAria: (title) => `${title} gallery`,
     closeAria: 'Close gallery',
@@ -51,9 +52,6 @@ export const en: SiteContent = {
     slidesAria: 'Gallery slides',
     showAria: (label) => `Show ${label}`,
     loadingImage: 'Loading image',
-    capturePending: 'Capture pending',
-    screenSlot: (index) => `Screen slot ${index}`,
-    interfacePreview: 'Interface preview',
   },
   projects: {
     'lorongsatu21-pos': {
@@ -102,24 +100,25 @@ export const en: SiteContent = {
       category: 'Hospitality Web Experience',
       badgeLabel: 'Concept Study',
       description:
-        'A website concept for a fictional boutique villa in Bali, placing booking actions where they earn their place in the layout instead of repeating them across the page.',
+        'A website concept for a fictional clifftop villa in Uluwatu, Bali, built with Astro and React. A dark editorial layout with an animated hero ring and a non-submitting enquiry prototype.',
       role: 'Design & Frontend Development',
       architectureNote:
-        'Built on a mobile-first grid that scales from a single column on phones to an editorial layout above 1024px.',
+        'Static Astro pages with React islands for the hero and gallery; the layout scales from a single column on phones to an editorial split above 1024px.',
       gallery: [
         {
           label: 'Hero & Navigation',
           caption:
-            'Editorial hero with one contextual booking action instead of a repeated global CTA.',
+            'Editorial hero with an animated progress ring, five concept scenes, and one contextual Reserve action.',
         },
         {
-          label: 'Villa Detail',
+          label: 'Accommodation',
           caption:
-            'Accommodation detail with rate, capacity, and booking context in a single reading column.',
+            'Concept spaces with imagery, spatial detail, and a clear fictional disclaimer. No rates or availability are shown.',
         },
         {
           label: 'Enquiry Flow',
-          caption: 'Mobile-first reservation enquiry that keeps the visitor inside the page.',
+          caption:
+            'A non-submitting enquiry prototype: local validation, no transmission, and an explicit “nothing was sent” state.',
         },
       ],
     },

@@ -1,7 +1,6 @@
 import React from 'react';
 import { useContent } from '../../content';
 import { Project } from '../../types';
-import { ProjectPreviewMockup } from './ProjectPreviewMockup';
 
 interface ProjectCardProps {
   project: Project;
@@ -29,19 +28,15 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, index, onOpen
             className="relative block h-full w-full text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-accent"
           >
             <div className="h-full w-full transition-transform duration-500 group-hover:scale-[1.015]">
-              {project.previewImage ? (
-                <img
-                  src={project.previewImage}
-                  alt=""
-                  loading="lazy"
-                  decoding="async"
-                  width={2000}
-                  height={1299}
-                  className="h-full w-full object-contain object-center p-10"
-                />
-              ) : (
-                <ProjectPreviewMockup projectId={project.id} />
-              )}
+              <img
+                src={project.previewImage}
+                alt=""
+                loading="lazy"
+                decoding="async"
+                width={2000}
+                height={1299}
+                className="h-full w-full object-contain object-center p-10"
+              />
             </div>
           </button>
         </div>
@@ -103,16 +98,32 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, index, onOpen
                 </span>
               ))}
             </div>
-            <button
-              type="button"
-              onClick={() => onOpen(project)}
-              className="inline-flex items-center gap-2 border-b border-ink pb-0.5 font-mono text-xs uppercase tracking-widest text-ink transition-colors hover:border-blue-accent hover:text-blue-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-accent focus-visible:ring-offset-2 focus-visible:ring-offset-canvas rounded-sm"
-            >
-              {work.viewGallery}
-              <span aria-hidden="true" className="text-ink-subtle">
-                {String(project.gallery.length).padStart(2, '0')} →
-              </span>
-            </button>
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+              <button
+                type="button"
+                onClick={() => onOpen(project)}
+                className="inline-flex items-center gap-2 border-b border-ink pb-0.5 font-mono text-xs uppercase tracking-widest text-ink transition-colors hover:border-blue-accent hover:text-blue-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-accent focus-visible:ring-offset-2 focus-visible:ring-offset-canvas rounded-sm"
+              >
+                {work.viewGallery}
+                <span aria-hidden="true" className="text-ink-subtle">
+                  {String(project.gallery.length).padStart(2, '0')} →
+                </span>
+              </button>
+              {project.url && (
+                <a
+                  href={project.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${work.viewLive}: ${project.title}`}
+                  className="inline-flex items-center gap-2 border-b border-ink pb-0.5 font-mono text-xs uppercase tracking-widest text-ink transition-colors hover:border-blue-accent hover:text-blue-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-accent focus-visible:ring-offset-2 focus-visible:ring-offset-canvas rounded-sm"
+                >
+                  {work.viewLive}
+                  <span aria-hidden="true" className="text-ink-subtle">
+                    ↗
+                  </span>
+                </a>
+              )}
+            </div>
           </div>
         </div>
       </div>

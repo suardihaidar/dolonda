@@ -5,6 +5,22 @@ Commit messages serve as the primary identifiers for each recorded entry.
 
 ---
 
+## [0.9.0] — 2026-12-03
+
+### Bali Villa — Real Captures, Live Link & Dead Code Removal
+
+- **`feat(work): add live Bali villa captures and live-site links, drop preview mockup`**
+  - **Details:** The Bali Villa card was the last project without real screenshots, so it rendered a hand-built fake product UI (`ProjectPreviewMockup`). The deployed concept build now has three real WebP captures and a public URL, making that mockup and every other placeholder path unreachable.
+  - **Assets:** Added `public/work/asmara-hero.webp`, `asmara-stay.webp`, and `asmara-enquiry.webp`. `data/projectAssets.ts` sets `previewImage`, the three gallery sources, the live `url` (`https://asmara-villa.suardihaidar22.workers.dev/`), and the real stack (`Astro`, `React`, `TypeScript`, `Lottie`).
+  - **Live link (`ProjectCard.tsx`):** A "View live site ↗" link sits beside "View gallery". It opens in a new tab with `target="_blank"` and `rel="noopener noreferrer"`, and its `aria-label` includes the project title. The link only renders when `project.url` is set.
+  - **Copy:** New `work.viewLive` string in both dictionaries — "View live site" (EN) and "Kunjungi website" (ID). Bali Villa copy now describes the actual build: Uluwatu clifftop concept, Astro static pages with React islands, animated hero ring, and a non-submitting enquiry prototype that explicitly states nothing is sent.
+  - **Dead code:** Deleted `ui/ProjectPreviewMockup.tsx`. Removed its fallback branch in `ProjectCard`, the `mockup` branch and `ShotPlaceholder` in `ProjectGallery`, the now-unused `capturePending` / `screenSlot` / `interfacePreview` strings in `en.ts`, `id.ts`, and `content/types.ts`, and the `mockup` flags. `Project.previewImage` and `ProjectShot.src` are now required, and `ProjectShot.mockup` is gone; a future project without a capture fails the type check instead of silently rendering filler.
+  - **Verified:** `npm run build` clean (0 TypeScript errors, 33 modules, 2.69 kB HTML, 5.09 kB gzip CSS, 60.35 kB gzip JS).
+
+- **Release:** `package.json` and `package-lock.json` bumped `0.8.0` → `0.9.0`.
+
+---
+
 ## [0.8.0] — 2026-12-02
 
 ### Logo — Mountain as the Letter D

@@ -47,6 +47,7 @@ export interface SiteContent {
     engineeringLabel: string;
     roleLabel: string;
     viewGallery: string;
+    viewLive: string;
     openGalleryAria: (title: string) => string;
     galleryAria: (title: string) => string;
     closeAria: string;
@@ -55,9 +56,6 @@ export interface SiteContent {
     slidesAria: string;
     showAria: (label: string) => string;
     loadingImage: string;
-    capturePending: string;
-    screenSlot: (index: string) => string;
-    interfacePreview: string;
   };
   projects: Record<string, ProjectCopy>;
   services: {

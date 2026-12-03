@@ -43,6 +43,7 @@ export const id: SiteContent = {
     engineeringLabel: 'Pendekatan Teknis',
     roleLabel: 'Peran',
     viewGallery: 'Lihat galeri',
+    viewLive: 'Kunjungi website',
     openGalleryAria: (title) => `Buka galeri ${title}`,
     galleryAria: (title) => `Galeri ${title}`,
     closeAria: 'Tutup galeri',
@@ -51,9 +52,6 @@ export const id: SiteContent = {
     slidesAria: 'Slide galeri',
     showAria: (label) => `Tampilkan ${label}`,
     loadingImage: 'Memuat gambar',
-    capturePending: 'Tangkapan belum tersedia',
-    screenSlot: (index) => `Slot layar ${index}`,
-    interfacePreview: 'Pratinjau antarmuka',
   },
   projects: {
     'lorongsatu21-pos': {
@@ -101,22 +99,22 @@ export const id: SiteContent = {
       category: 'Pengalaman Web Hospitality',
       badgeLabel: 'Studi Konsep',
       description:
-        'Konsep website untuk villa butik fiktif di Bali. Aksi pemesanan ditempatkan di posisi yang tepat dalam tata letak, tidak diulang di seluruh halaman.',
+        'Konsep website untuk villa tebing fiktif di Uluwatu, Bali, dibangun dengan Astro dan React. Tata letak editorial gelap dengan ring animasi dan prototipe pertanyaan yang tidak mengirim data.',
       role: 'Desain & Pengembangan Frontend',
       architectureNote:
-        'Dibangun di atas grid mobile-first yang membesar dari satu kolom di ponsel ke tata letak editorial di atas 1024px.',
+        'Halaman statis Astro dengan island React untuk hero dan galeri; tata letak membesar dari satu kolom di ponsel ke susunan editorial di atas 1024px.',
       gallery: [
         {
           label: 'Hero & Navigasi',
-          caption: 'Hero editorial dengan satu aksi pemesanan kontekstual, bukan CTA global yang berulang.',
+          caption: 'Hero editorial dengan ring progres animasi, lima adegan konsep, dan satu aksi Reserve kontekstual.',
         },
         {
-          label: 'Detail Villa',
-          caption: 'Detail akomodasi dengan tarif, kapasitas, dan konteks pemesanan dalam satu kolom baca.',
+          label: 'Akomodasi',
+          caption: 'Ruang konsep dengan citra, detail spasial, dan keterangan fiktif yang jelas. Tidak ada tarif atau ketersediaan.',
         },
         {
           label: 'Alur Pertanyaan',
-          caption: 'Pertanyaan reservasi mobile-first yang menjaga pengunjung tetap di halaman.',
+          caption: 'Prototipe pertanyaan tanpa pengiriman: validasi lokal, tanpa transmisi, dan status “tidak ada yang dikirim” yang eksplisit.',
         },
       ],
     },

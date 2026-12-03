@@ -13,14 +13,14 @@ Dolonda builds websites, web apps, and mobile apps, recommending the simplest st
 - **Founder:** Suardi (Ardi)
 - **Current Positioning:** Software Consultant & Developer (Remote Worldwide · Indonesia, GMT+8)
 - **Future Direction:** Small Creative Development Studio
-- **Version:** `0.7.0`
+- **Version:** `0.9.0`
 - **Core Capabilities (`Services`):**
   1. **Websites & Landing Pages** (*From $100*) — Static pages on free Cloudflare Pages hosting, or WordPress when the client needs to edit content. WordPress work is build-and-handover: hosting, plugin updates, and backups stay with the client.
   2. **React, React Native & Figma-to-Code** (*From $150*) — Figma-to-code, React web apps, React Native mobile, and full-stack or offline desktop builds, scoped per project.
   3. **Fix My Frontend** (*From $100*) — Responsive fixes, CSS cleanup, form validation, and UX refinements for existing sites and apps.
 - **Selected Work:**
   1. **Lorongsatu 21 POS** (*Client Work*, pilot) — Offline-first retail POS built with Electron, React, TypeScript, SQLite, Tailwind CSS, and Zustand, featuring a 7-screen WebP gallery.
-  2. **Bali Villa Website** (*Concept Study*) — Editorial hospitality web experience built with React, TypeScript, and Tailwind CSS, featuring a code-rendered preview and interactive gallery modal.
+  2. **Bali Villa Website** (*Concept Study*) — Editorial hospitality web experience built with Astro, React, TypeScript, and Lottie, with a 3-screen WebP gallery, an animated hero, a non-submitting enquiry prototype, and a “View live site” link to the deployed build.
 - **Languages:** English and Indonesian. The first visit follows the browser language (`id` → Indonesian, otherwise English); an EN/ID toggle in the navbar and mobile drawer persists the choice in `localStorage`, and `<html lang>`, the page title, and the meta description update with it.
 
 ---
@@ -46,7 +46,7 @@ Dolonda builds websites, web apps, and mobile apps, recommending the simplest st
 The project documentation serves as the single source of truth for design, engineering, and release history:
 
 - **[AGENTS.md](AGENTS.md):** Rules of engagement, engineering persona, design rules, and workflow standards.
-- **[CHANGELOG.md](CHANGELOG.md):** Chronological record of all releases and milestones using commit identifiers (currently at `0.7.0`).
+- **[CHANGELOG.md](CHANGELOG.md):** Chronological record of all releases and milestones using commit identifiers (currently at `0.9.0`).
 - **[docs/PRD.md](docs/PRD.md):** Product Requirements Document detailing user personas, functional specifications, and non-functional requirements.
 - **[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md):** Architectural decisions, component hierarchy, data flow, and trade-off analysis.
 - **[docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md):** Color tokens, contrast rules, Geist typography scales, layout grids, and closed radius system.
@@ -62,7 +62,7 @@ The project documentation serves as the single source of truth for design, engin
 ```
 dolonda/
 ├── public/                     # Static assets served directly
-│   ├── work/                   # WebP screenshots for Lorongsatu 21 POS (7 captures)
+│   ├── work/                   # WebP captures: 7 for Lorongsatu 21 POS, 3 for the Bali Villa concept
 │   ├── og-image.png            # 1200×630 social preview card
 │   ├── favicon.svg             # Brand favicon
 │   └── robots.txt              # Crawler directives
@@ -70,7 +70,7 @@ dolonda/
 │   ├── components/
 │   │   ├── layout/             # Navbar, MobileMenu, Footer
 │   │   ├── sections/           # Hero, SelectedWork, Services, About, TechStack, Contact
-│   │   └── ui/                 # LanguageToggle, ProjectCard, ProjectGallery (lightbox), ProjectPreviewMockup
+│   │   └── ui/                 # LanguageToggle, ProjectCard, ProjectGallery (lightbox)
 │   ├── content/                # EN/ID copy dictionaries, typed SiteContent, LocaleProvider, project merge
 │   ├── data/                   # Structural data (contact endpoints, project assets: images, tech, ids)
 │   ├── styles/                 # Global stylesheet, font defaults, smooth scroll, reduced-motion rules
