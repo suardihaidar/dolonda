@@ -5,6 +5,19 @@ Commit messages serve as the primary identifiers for each recorded entry.
 
 ---
 
+## [0.9.1] — 2026-12-03
+
+### Indonesian Footer Copy
+
+- **`docs(i18n): rewrite Indonesian footer tagline and connect label`**
+  - **Details:** The Indonesian footer tagline still read as a literal translation of the old English statement, and its connect label used the literal `Terhubung:`. The tagline now names the actual offer — websites and apps that fit the client's needs, by Ardi — and the connect label matches the English `Connect:` so the footer reads the same in both locales.
+  - **Copy (`id.ts`):** footer `tagline` → `Website & aplikasi yang sesuai kebutuhan anda, oleh Ardi.`; footer `connect` → `Connect:`.
+  - **Verified:** `npm run build` clean (0 TypeScript errors, 33 modules, 2.69 kB HTML, 5.09 kB gzip CSS, 60.38 kB gzip JS).
+
+- **Release:** `package.json` and `package-lock.json` bumped `0.9.0` → `0.9.1`; tagged `v0.9.1`.
+
+---
+
 ## [0.9.0] — 2026-12-03
 
 ### Bali Villa — Real Captures, Live Link & Dead Code Removal
