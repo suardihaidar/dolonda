@@ -1,11 +1,13 @@
 import React, { useState, useEffect } from 'react';
-import { useContent } from '../../content';
+import { routeForLocale, useContent, useLocale } from '../../content';
 import { LanguageToggle } from '../ui/LanguageToggle';
 import { LogoMark } from '../ui/Logo';
 import { MobileMenu } from './MobileMenu';
 
 export const Navbar: React.FC = () => {
   const { nav, menu } = useContent();
+  const { locale } = useLocale();
+  const homeHref = routeForLocale(locale);
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
@@ -30,7 +32,7 @@ export const Navbar: React.FC = () => {
         <div className="max-w-container mx-auto px-6 sm:px-8 md:px-12 h-20 flex items-center justify-between">
           {/* Brand Wordmark */}
           <a
-            href="/"
+            href={homeHref}
             onClick={(e: React.MouseEvent<HTMLAnchorElement>) => {
               if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
               e.preventDefault();

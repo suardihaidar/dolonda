@@ -15,13 +15,15 @@ export interface Project {
   title: string;
   category: string;
   badgeLabel: string;
-  badgeTone: 'concept' | 'commissioned';
+  badgeTone: 'concept' | 'commissioned' | 'employer';
   description: string;
   role: string;
   architectureNote: string;
   technologies: string[];
   url?: string;
-  previewImage: string;
+  previewImage?: string;
+  period?: string;
+  note?: string;
   gallery: ProjectShot[];
 }
 
@@ -44,4 +46,5 @@ export interface ContactInfo {
   whatsappNumber: string;
   linkedinUrl: string;
   githubUrl: string;
+  cvUrl: string;
 }

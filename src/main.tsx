@@ -1,13 +1,21 @@
 import React from 'react';
-import ReactDOM from 'react-dom/client';
+import { createRoot, hydrateRoot } from 'react-dom/client';
 import App from './App';
-import { LocaleProvider } from './content';
+import { LocaleProvider, localeFromPath } from './content';
 import './styles/index.css';
 
-ReactDOM.createRoot(document.getElementById('root')!).render(
+const container = document.getElementById('root')!;
+const initialLocale = localeFromPath(window.location.pathname);
+const app = (
   <React.StrictMode>
-    <LocaleProvider>
+    <LocaleProvider initialLocale={initialLocale}>
       <App />
     </LocaleProvider>
-  </React.StrictMode>,
+  </React.StrictMode>
 );
+
+if (container.hasChildNodes()) {
+  hydrateRoot(container, app);
+} else {
+  createRoot(container).render(app);
+}

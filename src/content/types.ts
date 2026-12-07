@@ -9,6 +9,8 @@ export interface ProjectCopy {
   description: string;
   role: string;
   architectureNote: string;
+  period?: string;
+  note?: string;
   gallery: { label: string; caption?: string }[];
 }
 
@@ -95,6 +97,7 @@ export interface SiteContent {
     copiedAria: string;
     whatsappLabel: string;
     whatsappText: string;
+    cvLabel: string;
     location: string;
   };
   footer: {

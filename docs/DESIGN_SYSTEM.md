@@ -137,10 +137,10 @@ The radius system is deliberately closed — exactly the values below, ordered b
 
 ### 5.2 Project Card (`ProjectCard`)
 - Container: Square, hairline-bordered editorial spread (`border border-border-subtle`, no radius), split 7/5 on a 12-column grid with the media side alternating via `lg:order-*`. Background `#F1EFE9` for the media column only.
-- Header / Tag: Concept tag badge (`Client Work` / `Concept Study`) styled with `Geist Mono`. Rendered as a **pill** (`rounded-full`) — it is a status pill, not metadata. `commissioned` uses a solid lime fill with Charcoal text; `concept` uses a blue hairline border with blue text.
-- Preview Area: Full-bleed inside the square media frame (`object-contain`, no radius), subtle zoom on hover (`scale-[1.015]`). A `ProjectPreviewMockup` fallback fills the same frame; it carries no radius of its own because the frame is square.
+- Header / Tag: Status badge (`Client Work` / `Employer Work` / `Concept Study`) styled with `Geist Mono`. Rendered as a **pill** (`rounded-full`) — it is a status pill, not metadata. `commissioned` uses a solid lime fill with Charcoal text; `concept` uses a blue hairline border with blue text; `employer` uses a neutral Charcoal hairline border with Charcoal text.
+- Preview Area: For image projects, full-bleed inside the square media frame (`object-contain`, no radius), subtle zoom on hover (`scale-[1.015]`). Projects without screenshots (anonymized employer work) render a **typographic panel** in the same frame — the project period in mono plus a plain note — with no image and no click target.
 - Content Area: Project title (Geist), short descriptive narrative, tech tags (`React`, `TypeScript`, `Tailwind CSS`) rendered as hairline pills (`rounded-full`) with a `border-subtle` outline.
-- CTAs: External link indicators or preview buttons, underlining on hover rather than rounding.
+- CTAs: "View gallery" renders only when the project has gallery screenshots; "View live site" only when a URL exists. Underlining on hover rather than rounding.
 
 ### 5.3 Service Card (`ServiceCard`)
 - Editorial layout with monospace counter (`01`, `02`, `03`) in Electric Lime or Blue.

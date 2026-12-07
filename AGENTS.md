@@ -2,7 +2,7 @@
 
 ## 1. Project Context & Mission
 
-**Dolonda** (`dolonda.my.id`) is a founder-led creative development brand founded by **Suardi (Ardi)**.
+**Dolonda** (`dolonda.my.id`) is a founder-led creative development brand founded by **Muhammad Suardi (Ardi)**.
 - **Current positioning:** Independent Creative Developer.
 - **Future trajectory:** Small creative development studio.
 - **Core tagline:** *"Building thoughtful digital experiences."*
@@ -40,16 +40,16 @@ When interacting with this codebase and the founder, you operate in three concur
 ### A. Non-Negotiable Product Rules
 - **Anti-UI Slop mandate:** Reject generic AI aesthetic tropes (no pulsing green dots, no blurry neon glow blobs, no cards-in-cards nesting, no fake simulated bar charts, no repetitive checkmark lists). Refer to `docs/ANTI_SLOP_GUIDELINES.md` as the visual craft standard.
 - **No fabricated claims:** Never invent fake client names, testimonials, team members, awards, company history, or exaggerated metrics.
-- **Honest concept tagging:** Concept projects (e.g., *Bali Villa Website*, *SaaS Dashboard*) must be explicitly labeled as concept work, not commissioned client work.
+- **Honest attribution:** Work is badged by kind — *Client Work* (commissioned), *Employer Work* (anonymized internal products, no screenshots or code), and *Concept Study* (self-initiated). Concept projects must never read as commissioned client work.
 - **Direct founder attribution:** The website must make it obvious that clients work directly with Suardi. Do not refer to "our team" or "agency staff" in copy.
 - **Future-ready architecture:** The design and codebase must easily expand to multi-page or studio-style offerings in the future without an overhaul, but MVP remains a responsive single-page application.
-- **Placeholders:** Use clear placeholders for unconfirmed contact details (e.g., `mailto:hello@dolonda.my.id` placeholder, WhatsApp placeholder link).
+- **Contact details:** The owner manages real contact endpoints in `src/data/contact.ts` (email, WhatsApp, LinkedIn, GitHub, CV at `/cv.pdf`). Do not introduce fake or placeholder addresses.
 
 ### B. Development Workflow Rules
 - **Incremental execution only:** Never dump full application implementations or multi-section code in a single step. Implement section by section following the agreed stages.
 - **Wait for validation:** Allow the user to review each section before moving to the next.
 - **Zero unapproved dependencies:** Do not install third-party libraries (e.g., animation libraries, icon packs, component libraries) without explicit justification and user approval. Favor native CSS, Tailwind utilities, and clean inline SVG icons.
-- **Cloudflare Pages deployment target:** The app builds as a static bundle via Vite (`npm run build` producing `dist/`). No Node.js runtime or server-side rendering (SSR) assumptions.
+- **Cloudflare Pages deployment target:** The app builds as a static bundle via Vite (`npm run build` producing `dist/`). The page is **prerendered at build time** (`src/entry-server.tsx` → `scripts/prerender.mjs`) into real HTML per locale (`/` and `/id/`), then hydrated in the browser. There is no runtime SSR: Cloudflare serves static files only, with no Node.js process.
 
 ---
 
@@ -58,11 +58,11 @@ When interacting with this codebase and the founder, you operate in three concur
 ### TypeScript
 - Strict mode enabled (`strict: true` in `tsconfig.json`).
 - Explicit typing for all component props, data models, and hook returns. No `any`.
-- Keep shared domain interfaces in `src/types/` (e.g., `Project`, `Service`, `TechItem`, `NavLink`).
+- Keep shared domain interfaces in `src/types/` (e.g., `Project`, `ServiceItem`, `TechPillar`, `NavItem`, `ContactInfo`).
 
 ### Component Design
 - **Single Responsibility Principle:** Small, cohesive, single-purpose components.
-- **Separation of Content and View:** Data (projects, services, tech stack items, navigation items) must reside in typed static files under `src/data/` (e.g., `projects.ts`, `services.ts`), never hardcoded deep within JSX markup.
+- **Separation of Content and View:** Visitor-facing copy lives in the typed EN/ID dictionaries under `src/content/` (`en.ts`, `id.ts`, typed by `types.ts`), never hardcoded deep within JSX. Structural, non-translated data (project ids, numbers, badges, technologies, images, contact endpoints) lives in `src/data/`.
 - **Composition over Inheritance:** Leverage React component composition (`children`, compound components where sensible).
 - **No premature abstraction:** If a pattern is only used once, do not build a complex generalized abstraction for it.
 
@@ -105,11 +105,11 @@ Stage 2: Project Foundation
 Stage 3: Section-by-Section Implementation
 ├── 1. Navigation & Mobile Drawer
 ├── 2. Hero Section (editorial layout, typography, CTAs)
-├── 3. Selected Work (Bali Villa & SaaS Dashboard cards)
-├── 4. Services Section (3 core offerings)
+├── 3. Selected Work (POS, two employer portals, Bali Villa concept)
+├── 4. Services Section (4 offerings: websites, React/RN, frontend fixes, ongoing retainer)
 ├── 5. About Section (Suardi's founder story & ethos)
 ├── 6. Technology Stack (clean badges & technical labels)
-├── 7. Contact Section (prominent CTA & contact placeholders)
+├── 7. Contact Section (email, WhatsApp, CV download)
 └── 8. Footer (wordmark, copyright, quick links)
 
 Stage 4: Quality & Refinement Audit

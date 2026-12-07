@@ -3,13 +3,13 @@
 **Project:** Dolonda  
 **Author:** Senior Frontend Engineer & Creative Developer  
 **Status:** Approved Architectural Blueprint  
-**Version:** 1.0.0  
+**Version:** 1.1.0 (build-time prerender, per-locale routes)  
 
 ---
 
 ## 1. Architectural Overview & System Design
 
-Dolonda is architected as a lightweight, high-performance, client-side Single-Page Application (SPA) built with **React**, **TypeScript**, and **Vite**, styled using **Tailwind CSS**, and hosted on the **Cloudflare Pages** global edge CDN.
+Dolonda is a lightweight, high-performance site built with **React**, **TypeScript**, and **Vite**, styled with **Tailwind CSS**, and hosted on the **Cloudflare Pages** global edge CDN. It is a single page (anchor navigation) that is **prerendered at build time** into static HTML per locale (`/` and `/id/`) and then hydrated on the client. There is no runtime server.
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
@@ -46,7 +46,7 @@ Dolonda is architected as a lightweight, high-performance, client-side Single-Pa
 ```
 
 ### Architectural Principles:
-1. **Decoupled Content Architecture:** All textual and structural content (projects, services, tech capabilities, navigation items) is stored in strongly typed TypeScript objects (`src/data/`), completely separated from presentation JSX.
+1. **Decoupled Content Architecture:** Visitor-facing copy is stored in typed EN/ID dictionaries (`src/content/`); non-translated structural data (project ids, badges, tech, images, links) lives in `src/data/`. Both are separated from presentation JSX.
 2. **Zero Runtime Bloat:** Avoid heavy runtime dependencies (e.g., CSS-in-JS runtimes, heavyweight animation suites, bloated UI component kits). Rely on Tailwind utilities, modern native CSS transitions, and SVG vectors.
 3. **Strict Type Safety:** Comprehensive TypeScript interfaces for all data contracts and component props ensure compilation-level safety and prevent regressions.
 4. **Edge CDN Delivery:** 100% pre-compiled static assets deployed to Cloudflare Pages for sub-second global Time to First Byte (TTFB).
@@ -57,7 +57,7 @@ Dolonda is architected as a lightweight, high-performance, client-side Single-Pa
 
 | Layer | Selected Technology | Alternative Considered | Rationale & Trade-offs |
 | :--- | :--- | :--- | :--- |
-| **Bundler & Tooling** | **Vite** | Next.js / Astro / Webpack | **Why Vite:** Lightning-fast HMR (<50ms), minimal configuration, pure static bundle generation (`dist/`). Next.js would introduce unnecessary Node.js server dependencies or SSG complexity for a single-page portfolio; Webpack is excessively slow and complex. |
+| **Bundler & Tooling** | **Vite** | Next.js / Astro / Webpack | **Why Vite:** Lightning-fast HMR, minimal configuration, static bundle generation (`dist/`), and a cheap build-time prerender step (`vite build --ssr` + `renderToString`) without a framework runtime. Next.js would add a Node.js server layer the static Cloudflare target does not need; Webpack is slower and more complex. |
 | **UI Library** | **React 18/19** | Vanilla JS / Svelte / Vue | **Why React:** Directly aligns with the founder's reactivation goals and core client service offering ("React development"). Allows modular component architecture and rich ecosystem. |
 | **Type System** | **TypeScript** | JavaScript (ESNext) | **Why TypeScript:** Catches edge cases at compile-time, documents component props organically, and enforces strict data shapes. Perfect for engineering credibility. |
 | **Styling** | **Tailwind CSS** | CSS Modules / Styled-Components | **Why Tailwind:** Rapid layout iteration, zero runtime JS overhead, atomic CSS deduplication in production, and simple customization of the editorial design tokens (Geist, Geist Mono, warm off-white, electric lime, blue). |
@@ -71,18 +71,18 @@ The project follows a standard, clean, and scalable frontend structure:
 
 ```
 dolonda/
-├── public/                     # Static files directly served (favicons, og-image, robots.txt)
+├── public/                     # Static files served as-is
+│   ├── work/                   # Project captures (Lorongsatu 21 POS, Bali Villa)
+│   ├── cv.pdf                  # CV snapshot exported from the founder's Google Doc
 │   ├── favicon.svg
-│   ├── og-image.jpg
-│   └── robots.txt
+│   ├── og-image.png
+│   ├── robots.txt
+│   ├── sitemap.xml             # Lists both locale URLs
+│   └── _redirects              # Cloudflare Pages: /id -> /id/
+├── scripts/
+│   └── prerender.mjs           # Writes per-locale HTML into dist/ at build time
 ├── src/
-│   ├── assets/                 # Processed assets (project screenshots, concept visual graphics)
-│   │   ├── projects/
-│   │   │   ├── bali-villa.webp
-│   │   │   └── saas-dashboard.webp
-│   │   └── brand/
-│   │       └── logo.svg
-│   ├── components/             # Reusable UI & section components
+│   ├── components/
 │   │   ├── layout/
 │   │   │   ├── Navbar.tsx
 │   │   │   ├── MobileMenu.tsx
@@ -95,40 +95,35 @@ dolonda/
 │   │   │   ├── TechStack.tsx
 │   │   │   └── Contact.tsx
 │   │   └── ui/
+│   │       ├── LanguageToggle.tsx
+│   │       ├── Logo.tsx
 │   │       ├── ProjectCard.tsx
-│   │       ├── ProjectPreviewMockup.tsx
-│   │       └── SectionHeading.tsx
-│   ├── data/                   # Decoupled static content (Single Source of Truth)
-│   │   ├── navigation.ts
-│   │   ├── projects.ts
-│   │   ├── services.ts
-│   │   ├── techStack.ts
-│   │   └── contact.ts
-│   ├── types/                  # Shared TypeScript interfaces & types
-│   │   ├── index.ts
-│   │   ├── project.ts
-│   │   ├── service.ts
-│   │   └── navigation.ts
-│   ├── styles/                 # Global styling & Tailwind directives
+│   │       └── ProjectGallery.tsx
+│   ├── content/                # Typed EN/ID dictionaries + LocaleProvider
+│   │   ├── en.ts
+│   │   ├── id.ts
+│   │   ├── types.ts
+│   │   └── index.tsx           # LocaleProvider, useContent, useLocale, getProjects, route helpers
+│   ├── data/                   # Non-translated structural data
+│   │   ├── contact.ts
+│   │   └── projectAssets.ts    # ids, numbers, badges, tech, images, links
+│   ├── types/                  # Shared TypeScript interfaces
+│   │   └── index.ts
+│   ├── styles/
 │   │   └── index.css
-│   ├── App.tsx                 # Root application composition
-│   ├── main.tsx                # React DOM entry point
-│   └── vite-env.d.ts           # Vite client types
+│   ├── App.tsx                 # Root composition
+│   ├── main.tsx                # Client entry (hydrateRoot, createRoot fallback in dev)
+│   ├── entry-server.tsx        # Build-time render entry (renderToString per locale)
+│   └── vite-env.d.ts
 ├── docs/                       # Project documentation
-│   ├── PROJECT_BRIEF.md
-│   ├── PRD.md
-│   ├── ARCHITECTURE.md
-│   └── DESIGN_SYSTEM.md
-├── tasks/                      # Project task tracking
-│   ├── MVP.md
-│   └── BACKLOG.md
-├── AGENTS.md                   # Collaboration rules for AI agents
-├── README.md                   # Project overview & developer guide
-├── index.html                  # HTML entry point with meta tags & font preconnects
-├── package.json                # Project dependencies & scripts
-├── tsconfig.json               # TypeScript compiler options
-├── tsconfig.node.json          # Node TypeScript options for Vite config
-└── vite.config.ts              # Vite configuration
+├── tasks/                      # MVP checklist and post-MVP backlog
+├── AGENTS.md
+├── README.md
+├── index.html                  # HTML template (prerender rewrites per-locale head)
+├── package.json
+├── tsconfig.json
+├── tsconfig.node.json
+└── vite.config.ts
 ```
 
 ---
@@ -139,31 +134,41 @@ dolonda/
 graph TD
     App[App.tsx] --> Navbar[layout/Navbar.tsx]
     Navbar --> MobileMenu[layout/MobileMenu.tsx]
+    Navbar --> LanguageToggle[ui/LanguageToggle.tsx]
     App --> Main[main element]
     Main --> Hero[sections/Hero.tsx]
     Main --> SelectedWork[sections/SelectedWork.tsx]
     SelectedWork --> ProjectCard[ui/ProjectCard.tsx]
-    ProjectCard --> ProjectPreviewMockup[ui/ProjectPreviewMockup.tsx]
+    SelectedWork --> ProjectGallery[ui/ProjectGallery.tsx]
     Main --> Services[sections/Services.tsx]
     Main --> About[sections/About.tsx]
     Main --> TechStack[sections/TechStack.tsx]
     Main --> Contact[sections/Contact.tsx]
     App --> Footer[layout/Footer.tsx]
 
-    DataProjects[(src/data/projects.ts)] -.-> SelectedWork
-    DataServices[(src/data/services.ts)] -.-> Services
-    DataTech[(src/data/techStack.ts)] -.-> TechStack
-    DataNav[(src/data/navigation.ts)] -.-> Navbar
-    DataNav -.-> Footer
-    DataContact[(src/data/contact.ts)] -.-> Contact
+    Content[(src/content en.ts / id.ts)] -.-> LocaleProvider[LocaleProvider]
+    LocaleProvider -.-> Hero
+    LocaleProvider -.-> SelectedWork
+    LocaleProvider -.-> Services
+    LocaleProvider -.-> About
+    LocaleProvider -.-> Contact
+    Assets[(src/data/projectAssets.ts)] -.-> SelectedWork
+    ContactData[(src/data/contact.ts)] -.-> Contact
+    ContactData -.-> Footer
 ```
 
+### Rendering & Locale Flow
+1. **Build time:** `entry-server.tsx` renders the app per locale (`renderToString`) and `scripts/prerender.mjs` writes `dist/index.html` (`/`, `lang="en"`) and `dist/id/index.html` (`/id/`, `lang="id"`), each with localized head tags.
+2. **Browser:** `main.tsx` derives the locale from `window.location.pathname` and calls `hydrateRoot` against the prerendered markup, so no language repaint occurs.
+3. **Switching:** `LanguageToggle` calls `setLocale`, which stores the choice and navigates between `/` and `/id/`. A first visit to `/` follows the browser language once (unless a choice is stored).
+
 ### Data Flow Patterns:
-1. **Unidirectional Props:** Data flows strictly downward from typed data fixtures into container sections, which pass individual items into pure UI components (`ProjectCard`, `ProjectPreviewMockup`).
+1. **Unidirectional Props:** Copy comes from the active `SiteContent` dictionary via `useContent()`; structural project data comes from `projectAssets` and is merged with localized copy by `getProjects(locale)`.
 2. **Local Interactive State:** State is limited to local view concerns:
-   - `Navbar`: Mobile drawer toggle (`isMenuOpen: boolean`) and scroll position detection for header background blur (`isScrolled: boolean`).
-   - `Contact`: Copy-to-clipboard status feedback (`copied: boolean`).
-3. **No Global State Machine Needed:** The application does not require Redux, Zustand, or Context API for the MVP, eliminating unnecessary boilerplate.
+   - `Navbar`: Mobile drawer toggle (`isMenuOpen`) and scroll position for the header blur (`isScrolled`).
+   - `Contact`: Copy-to-clipboard feedback (`copied`).
+   - `SelectedWork`: Active gallery project (`activeProject`).
+3. **No External State Library:** A single React context (`LocaleProvider`) covers locale; no Redux/Zustand is needed.
 
 ---
 
@@ -221,8 +226,9 @@ One grotesque for headings and body mirrors x.ai's structure; x.ai's own display
 ## 6. Build & Deployment Architecture (Cloudflare Pages)
 
 ### Build Pipeline:
-- **Command:** `npm run build` (runs `tsc && vite build`).
-- **Output Directory:** `dist/` containing pre-minified HTML, CSS, JavaScript chunks, and optimized assets.
+- **Command:** `npm run build` (runs `tsc && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs`).
+- **Prerendering:** The page is rendered to real HTML at build time (`renderToString` via `src/entry-server.tsx`), injected into `dist/index.html` by `scripts/prerender.mjs`, then hydrated on the client with `hydrateRoot`. This keeps the raw HTML crawlable and preview-friendly while remaining **100% static** — there is no runtime SSR or Node process on Cloudflare Pages.
+- **Output Directory:** `dist/` containing pre-rendered HTML, CSS, JavaScript chunks, and optimized assets. `dist-ssr/` is the intermediate server bundle (gitignored).
 - **Rollup Chunking:** Automatic vendor chunking ensures optimal browser caching.
 
 ### Cloudflare Pages Configuration:

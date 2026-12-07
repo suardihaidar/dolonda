@@ -4,7 +4,7 @@ export const id: SiteContent = {
   meta: {
     title: 'Dolonda | Website dan aplikasi oleh Ardi',
     description:
-      'Dolonda adalah praktik independen Suardi (Ardi), software engineer dan konsultan di Indonesia.',
+      'Dolonda adalah praktik independen Muhammad Suardi (Ardi), software engineer dan konsultan di Indonesia.',
   },
   lang: {
     groupLabel: 'Pilih bahasa',
@@ -37,7 +37,7 @@ export const id: SiteContent = {
     aria: 'Karya Pilihan',
     label: '01 / Karya',
     title: 'Karya Pilihan',
-    intro: 'Karya klien dan studi konsep untuk antarmuka desktop dan web.',
+    intro: 'Karya klien, produk perusahaan yang dianonimkan, dan studi konsep untuk antarmuka desktop dan web.',
     footnote: (year) =>
       `Studi konsep adalah eksplorasi mandiri terhadap tata letak dan arsitektur frontend, bukan proyek klien. (Ardi, ${year})`,
     engineeringLabel: 'Pendekatan Teknis',
@@ -59,7 +59,7 @@ export const id: SiteContent = {
       category: 'Point of Sale Ritel',
       badgeLabel: 'Proyek Klien',
       description:
-        'Kasir bisa memproses penjualan tanpa koneksi internet, dan selisih uang tunai terlihat jelas saat shift berakhir. Dibuat untuk toko ritel yang menjual pakaian, alat tulis, dan layanan fotokopi, antarmukanya memakai target klik besar, checkout berbasis keyboard, dan berjalan offline karena kasir bukan pengguna teknis. Saat ini dalam tahap pilot di toko.',
+        'Kasir bisa memproses penjualan tanpa koneksi internet, dan selisih uang tunai terlihat jelas saat shift berakhir. Dibuat untuk toko ritel yang menjual pakaian, alat tulis, dan layanan fotokopi, antarmukanya memakai target klik besar, checkout berbasis keyboard, dan berjalan offline karena kasir bukan pengguna teknis. Sudah diserahkan ke toko untuk demo dan user acceptance testing.',
       role: 'Arsitektur & Pengembangan Full-Stack',
       architectureNote:
         'Renderer UI tidak punya akses langsung ke database. Semua baca-tulis SQLite berjalan di dalam proses utama Electron dan diekspos ke React lewat context bridge bertipe di dua belas namespace IPC. Harga dan total disimpan sebagai sen bilangan bulat untuk mencegah selisih pembulatan. Saat tutup shift, kasir memakai blind count, yaitu memasukkan uang fisik sebelum melihat total yang seharusnya.',
@@ -93,6 +93,32 @@ export const id: SiteContent = {
           caption: 'Profil toko dan footer struk dengan pratinjau langsung hasil cetak.',
         },
       ],
+    },
+    'internal-access-portal': {
+      title: 'Portal Akses Internal & Chargeback',
+      category: 'Pekerjaan Perusahaan (Anonim)',
+      badgeLabel: 'Pekerjaan Perusahaan',
+      period: '2023 – 2025',
+      description:
+        'Aplikasi web untuk klien pendidikan tinggi di Singapura tempat staf mengajukan akses ke kode biaya, pemilik dan admin menyetujui atau menolak permintaan, dan pengguna mengajukan chargeback dengan total GST yang benar. Dibangun dari commit pertama dalam sekitar 10 minggu sebagai satu-satunya developer front-end.',
+      role: 'Pengembangan Front-End',
+      architectureNote:
+        'Pemeriksaan peran dan hak akses berasal dari data API, bukan peran yang ditulis keras. Kode biaya yang kedaluwarsa tidak bisa diminta, penolakan wajib disertai catatan, dan GST dijumlahkan per tarif per struk. Komponen modal, tabel yang bisa diurutkan, dan status yang dapat digunakan ulang menangani keadaan memuat, error, dan kosong, serta pemindaian SonarCloud dan Trivy berjalan di CI.',
+      note: 'Pekerjaan klien rahasia, dijelaskan tanpa tangkapan layar atau kode.',
+      gallery: [],
+    },
+    'multi-brand-ordering-portal': {
+      title: 'Portal Admin Pesanan & Loyalitas Multi-Brand',
+      category: 'Produk Perusahaan (Anonim)',
+      badgeLabel: 'Pekerjaan Perusahaan',
+      period: '2023 – 2025',
+      description:
+        'Dashboard admin tempat merek mengatur pesanan online, pengiriman, loyalitas, dan pembayaran melalui halaman pengaturan. Saya mengembangkan dan memelihara fitur front-end di dalamnya selama dua tahun sebagai bagian dari tim remote.',
+      role: 'Pengembangan Front-End',
+      architectureNote:
+        'Biaya pengiriman diatur melalui variabel (surplus item dan lokasi, tabel kode pos, kriteria penyedia) yang bisa diurutkan ulang oleh staf dengan drag and drop. Kampanye loyalitas "auto drive" diatur berdasarkan kriteria seperti ulang tahun dan field tanggal khusus, dan voucher mendukung tipe, mode diskon, kedaluwarsa nomor seri, dan validasi penukaran. Perbaikan keamanan front-end dari laporan VAPT mencakup pembaruan dependensi, form login POST, dan SRI dengan HTTPS untuk skrip CDN.',
+      note: 'Produk perusahaan, dijelaskan tanpa tangkapan layar atau kode. Fitur berbeda per merek.',
+      gallery: [],
     },
     'bali-villa': {
       title: 'Website Bali Villa',
@@ -151,6 +177,14 @@ export const id: SiteContent = {
           'Sprint perbaikan bug yang terfokus untuk website dan web app yang sudah ada. Tata letak mobile yang rusak, CSS yang tumpang tindih, dan bug interaksi diselesaikan agar antarmuka Anda berjalan dengan andal.',
         deliverables: ['Perbaikan responsif', 'Pembersihan CSS', 'Validasi form', 'Penyempurnaan UX'],
       },
+      {
+        number: '04',
+        title: 'Pekerjaan React & React Native Berkelanjutan',
+        price: 'Per jam atau retainer bulanan',
+        description:
+          'Untuk pekerjaan produk yang lebih panjang, pengembangan React dan React Native berkelanjutan dengan tarif per jam atau retainer bulanan saat Anda butuh pengiriman yang stabil, bukan sekadar membangun sekali jadi.',
+        deliverables: ['Pengembangan fitur berkelanjutan', 'Review kode & pemeliharaan', 'Perbaikan performa', 'Kolaborasi tim'],
+      },
     ],
   },
   about: {
@@ -167,7 +201,7 @@ export const id: SiteContent = {
       { label: 'Bahasa', value: 'Inggris & Indonesia' },
     ],
     paragraphs: [
-      'Saya Ardi (Suardi), software engineer yang bekerja independen dari Indonesia dengan nama Dolonda. Selama lebih dari tujuh tahun di software engineering, saya membangun aplikasi web, sistem frontend, dan sistem point-of-sale desktop offline yang kini dalam tahap pilot untuk sebuah toko ritel.',
+      'Saya Muhammad Suardi (Ardi), software engineer yang bekerja independen dari Indonesia dengan nama Dolonda. Selama lebih dari tujuh tahun di software engineering, saya membangun aplikasi web, sistem frontend, dan sistem point-of-sale desktop offline yang telah diserahkan ke sebuah toko ritel untuk pengujian penerimaan pengguna. Sebelum bekerja independen, saya menghabiskan dua tahun di tim produk berbasis di Singapura secara remote, membangun dashboard admin, fitur loyalitas, dan pembayaran, setelah sebelumnya berkarya di Binar Academy dan Refactory.id.',
       'Sebagian besar usaha kecil tidak perlu stack custom yang mahal sejak hari pertama. Kalau halaman statis yang di-host gratis di Cloudflare Pages atau situs WordPress sederhana sudah menyelesaikan masalahnya, saya sarankan itu dulu. Kalau proyek membutuhkan React, React Native, atau penyimpanan SQLite lokal, saya menulis TypeScript yang ketat agar kodenya mudah dimiliki dan dirawat setelahnya.',
       'Anda bekerja langsung dengan saya dari awal hingga peluncuran, tanpa dialihkan ke pihak lain dan tanpa subkontrak.',
     ],
@@ -182,7 +216,7 @@ export const id: SiteContent = {
       {
         id: 'web',
         label: 'Web, CMS & Styling',
-        items: ['WordPress', 'HTML & CSS statis', 'Tailwind CSS', 'Aksesibilitas (WCAG 2.1 AA)'],
+        items: ['WordPress', 'HTML & CSS statis', 'Tailwind CSS'],
       },
       {
         id: 'app',
@@ -207,6 +241,7 @@ export const id: SiteContent = {
     copiedAria: 'Alamat email tersalin',
     whatsappLabel: 'Chat WhatsApp',
     whatsappText: 'Halo Ardi, saya ingin membahas proyek dengan Dolonda',
+    cvLabel: 'Unduh CV',
     location: 'Indonesia · GMT+8',
   },
   footer: {

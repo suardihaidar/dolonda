@@ -1,10 +1,10 @@
 export interface ProjectAsset {
   id: string;
   number: string;
-  badgeTone: 'concept' | 'commissioned';
+  badgeTone: 'concept' | 'commissioned' | 'employer';
   technologies: string[];
   url?: string;
-  previewImage: string;
+  previewImage?: string;
   gallery: { src: string }[];
 }
 
@@ -26,8 +26,22 @@ export const projectAssets: ProjectAsset[] = [
     ],
   },
   {
-    id: 'bali-villa',
+    id: 'internal-access-portal',
     number: '02',
+    badgeTone: 'employer',
+    technologies: ['React', 'Vite', 'Redux'],
+    gallery: [],
+  },
+  {
+    id: 'multi-brand-ordering-portal',
+    number: '03',
+    badgeTone: 'employer',
+    technologies: ['AngularJS', 'jQuery', 'DataTables', 'Quill'],
+    gallery: [],
+  },
+  {
+    id: 'bali-villa',
+    number: '04',
     badgeTone: 'concept',
     technologies: ['Astro', 'React', 'TypeScript', 'Lottie'],
     url: 'https://asmara-villa.suardihaidar22.workers.dev/',

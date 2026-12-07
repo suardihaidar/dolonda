@@ -20,6 +20,8 @@ export function getProjects(locale: Locale): Project[] {
       description: localized.description,
       role: localized.role,
       architectureNote: localized.architectureNote,
+      period: localized.period,
+      note: localized.note,
       gallery: asset.gallery.map((shot, index) => ({
         ...shot,
         ...localized.gallery[index],
@@ -28,18 +30,12 @@ export function getProjects(locale: Locale): Project[] {
   });
 }
 
-function detectLocale(): Locale {
-  if (typeof window === 'undefined') return 'en';
+export function localeFromPath(pathname: string): Locale {
+  return pathname === '/id' || pathname.startsWith('/id/') ? 'id' : 'en';
+}
 
-  try {
-    const stored = window.localStorage.getItem(STORAGE_KEY);
-    if (stored === 'en' || stored === 'id') return stored;
-  } catch {
-    // storage can be unavailable in private mode
-  }
-
-  const languages = navigator.languages?.length ? navigator.languages : [navigator.language];
-  return languages.some((language) => language.toLowerCase().startsWith('id')) ? 'id' : 'en';
+export function routeForLocale(locale: Locale): string {
+  return locale === 'id' ? '/id/' : '/';
 }
 
 interface LocaleContextValue {
@@ -50,17 +46,25 @@ interface LocaleContextValue {
 
 const LocaleContext = createContext<LocaleContextValue | null>(null);
 
-export const LocaleProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [locale, setLocaleState] = useState<Locale>(detectLocale);
+export const LocaleProvider: React.FC<{ children: React.ReactNode; initialLocale?: Locale }> = ({
+  children,
+  initialLocale,
+}) => {
+  const [locale] = useState<Locale>(() => {
+    if (initialLocale) return initialLocale;
+    if (typeof window === 'undefined') return 'en';
+    return localeFromPath(window.location.pathname);
+  });
   const content = locales[locale];
 
   const setLocale = (next: Locale) => {
-    setLocaleState(next);
+    if (next === locale || typeof window === 'undefined') return;
     try {
       window.localStorage.setItem(STORAGE_KEY, next);
     } catch {
       // storage can be unavailable in private mode
     }
+    window.location.href = routeForLocale(next);
   };
 
   useEffect(() => {
@@ -70,6 +74,31 @@ export const LocaleProvider: React.FC<{ children: React.ReactNode }> = ({ childr
       .querySelector('meta[name="description"]')
       ?.setAttribute('content', content.meta.description);
   }, [locale, content]);
+
+  // First visit on the English root follows the browser language once, unless
+  // the visitor already made an explicit choice. An explicit choice never redirects.
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    if (window.location.pathname !== '/') return;
+
+    let stored: string | null = null;
+    try {
+      stored = window.localStorage.getItem(STORAGE_KEY);
+    } catch {
+      // storage can be unavailable in private mode
+    }
+    if (stored === 'en') return;
+
+    const prefersIndonesian =
+      stored === 'id' ||
+      (navigator.languages ?? [navigator.language]).some((language) =>
+        language.toLowerCase().startsWith('id'),
+      );
+
+    if (prefersIndonesian) {
+      window.location.replace('/id/');
+    }
+  }, []);
 
   return (
     <LocaleContext.Provider value={{ locale, setLocale, content }}>

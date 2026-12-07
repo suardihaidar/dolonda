@@ -4,7 +4,7 @@ export const en: SiteContent = {
   meta: {
     title: 'Dolonda | Websites and apps by Ardi',
     description:
-      'Dolonda is the independent practice of Suardi (Ardi), a software engineer and consultant in Indonesia.',
+      'Dolonda is the independent practice of Muhammad Suardi (Ardi), a software engineer and consultant in Indonesia.',
   },
   lang: {
     groupLabel: 'Language',
@@ -37,7 +37,7 @@ export const en: SiteContent = {
     aria: 'Selected Work',
     label: '01 / Work',
     title: 'Selected Work',
-    intro: 'Client work and concept studies across desktop and web interfaces.',
+    intro: 'Client work, anonymized employer products, and concept studies across desktop and web interfaces.',
     footnote: (year) =>
       `Concept studies are self-initiated explorations of layout and frontend architecture, not commissioned client work. (Ardi, ${year})`,
     engineeringLabel: 'Engineering Approach',
@@ -59,7 +59,7 @@ export const en: SiteContent = {
       category: 'Retail Point of Sale',
       badgeLabel: 'Client Work',
       description:
-        'Cashiers can ring up sales without an internet connection, and any cash difference shows up clearly when a shift ends. Built for a retail store selling clothing, stationery, and photocopy services, the interface uses large click targets, keyboard-driven checkout, and a setup that works offline because cashiers are not technical users. Currently in pilot with the store.',
+        'Cashiers can ring up sales without an internet connection, and any cash difference shows up clearly when a shift ends. Built for a retail store selling clothing, stationery, and photocopy services, the interface uses large click targets, keyboard-driven checkout, and a setup that works offline because cashiers are not technical users. Delivered to the store for demo and user acceptance testing.',
       role: 'Architecture & Full-Stack Development',
       architectureNote:
         'The UI renderer has no direct access to the database. All SQLite reads and writes stay inside the Electron main process, exposed to React through a typed context bridge across twelve IPC namespaces. Prices and totals are stored as integer cents to prevent rounding drift, and shift close uses a blind count where the cashier enters physical cash before seeing the expected total.',
@@ -94,6 +94,32 @@ export const en: SiteContent = {
           caption: 'Store profile and receipt footer with a live preview of the printed output.',
         },
       ],
+    },
+    'internal-access-portal': {
+      title: 'Internal Access & Chargeback Portal',
+      category: 'Employer Work (Anonymized)',
+      badgeLabel: 'Employer Work',
+      period: '2023 – 2025',
+      description:
+        'A web application for a Singapore higher-education client where staff request access to cost codes, owners and admins approve or reject requests, and users raise chargebacks with correct GST totals. Built from the initial commit in about 10 weeks as the sole front-end developer.',
+      role: 'Front-End Development',
+      architectureNote:
+        'Role and privilege checks come from API data rather than hardcoded roles. Expired cost codes cannot be requested, rejections require remarks, and GST is totalled per rate per receipt. Reusable modal, sortable table, and status components handle loading, error, and empty states, and SonarCloud and Trivy scans run in CI.',
+      note: 'Confidential client work, described without screenshots or code.',
+      gallery: [],
+    },
+    'multi-brand-ordering-portal': {
+      title: 'Multi-Brand Ordering & Loyalty Admin Portal',
+      category: 'Employer Product (Anonymized)',
+      badgeLabel: 'Employer Work',
+      period: '2023 – 2025',
+      description:
+        'An admin dashboard where brands configure online ordering, delivery, loyalty, and payments through settings pages. I developed and maintained front-end features across it over two years as part of a remote team.',
+      role: 'Front-End Development',
+      architectureNote:
+        'Delivery fees are configured through variables (item and location surcharges, postal code tables, provider criteria) that staff can reorder by drag and drop. Loyalty "auto drive" campaigns are set up by criteria such as birthday and custom date fields, and vouchers support types, discount mode, serial number expiry, and redemption validation. Front-end security fixes from a VAPT report included dependency upgrades, a POST login form, and SRI with HTTPS for CDN scripts.',
+      note: 'Employer product, described without screenshots or code. Features vary per brand.',
+      gallery: [],
     },
     'bali-villa': {
       title: 'Bali Villa Website',
@@ -155,6 +181,14 @@ export const en: SiteContent = {
           'Focused bug-fix sprints for existing websites and web apps. Broken mobile layouts, CSS overlap, and interaction bugs resolved so your current interface works reliably.',
         deliverables: ['Responsive fixes', 'CSS cleanup', 'Form validation', 'UX refinements'],
       },
+      {
+        number: '04',
+        title: 'Ongoing React & React Native Work',
+        price: 'Hourly or monthly retainer',
+        description:
+          'For longer product work, ongoing React and React Native development on an hourly or monthly retainer when you need steady shipping rather than a one-off build.',
+        deliverables: ['Ongoing feature work', 'Code review & maintenance', 'Performance fixes', 'Team collaboration'],
+      },
     ],
   },
   about: {
@@ -171,7 +205,7 @@ export const en: SiteContent = {
       { label: 'Languages', value: 'English & Indonesian' },
     ],
     paragraphs: [
-      "I'm Ardi (Suardi), a software engineer working independently from Indonesia under the name Dolonda. Over seven years in software engineering, I have built web applications, frontend systems, and an offline desktop point-of-sale system currently in pilot for a retail store.",
+      "I'm Muhammad Suardi (Ardi), a software engineer working independently from Indonesia under the name Dolonda. Over seven years in software engineering, I have built web applications, frontend systems, and an offline desktop point-of-sale system delivered to a retail store for user acceptance testing. Before going independent, I spent two years on a remote Singapore-based product team building admin dashboards, loyalty, and payment features, after earlier roles at Binar Academy and Refactory.id.",
       'Most small businesses do not need an expensive custom stack on day one. When a free-hosted static page on Cloudflare Pages or a simple WordPress site solves the problem, I suggest that first. When a project needs React, React Native, or local SQLite storage, I write strict TypeScript so the code stays easy to own and maintain afterward.',
       'You work directly with me from kickoff to launch, with no handoffs and no subcontracting.',
     ],
@@ -186,12 +220,7 @@ export const en: SiteContent = {
       {
         id: 'web',
         label: 'Web, CMS & Styling',
-        items: [
-          'WordPress',
-          'Static HTML & CSS',
-          'Tailwind CSS',
-          'Accessibility (WCAG 2.1 AA)',
-        ],
+        items: ['WordPress', 'Static HTML & CSS', 'Tailwind CSS'],
       },
       {
         id: 'app',
@@ -216,6 +245,7 @@ export const en: SiteContent = {
     copiedAria: 'Email address copied',
     whatsappLabel: 'WhatsApp Chat',
     whatsappText: 'Hi Ardi, I would like to discuss a project with Dolonda',
+    cvLabel: 'Download CV',
     location: 'Indonesia · GMT+8',
   },
   footer: {

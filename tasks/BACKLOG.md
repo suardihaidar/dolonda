@@ -8,7 +8,7 @@ This document catalogs post-MVP enhancements, evolutionary milestones, and archi
 
 - [ ] **BACKLOG-01: Multi-Page Routing Expansion**
   - **Category:** Architecture
-  - **Description:** Migrate from single-page anchor navigation to client-side routing (e.g., React Router or TanStack Router) or SSG/hybrid framework as content demands grow.
+  - **Description:** The site now prerenders per-locale routes at build time (`/` and `/id/`, via `src/entry-server.tsx` + `scripts/prerender.mjs`). Extend this to per-section URLs (`/work/:slug`, `/services`, `/about`, `/contact`) when content warrants it, adding a router or expanding the prerender manifest.
   - **Prerequisite:** Substantial content expansion warranting standalone URLs.
   - **Planned Pages:**
     - `/` (Home / Overview)
@@ -26,15 +26,14 @@ This document catalogs post-MVP enhancements, evolutionary milestones, and archi
 
 ## 2. Project Deep-Dives & Interactive Demos
 
-- [ ] **BACKLOG-03: Real Client Case Studies**
+- [ ] **BACKLOG-03: Deeper Case Studies**
   - **Category:** Portfolio Content
-  - **Description:** Replace or augment concept projects with verified client projects once initial commercial contracts conclude. Include client context, business challenges, technical architecture, and measurable outcomes.
+  - **Description:** Expand the two anonymized employer case studies and the POS write-up with client context, business challenges, architecture diagrams, and measurable outcomes once specific details can be shared.
 
 - [ ] **BACKLOG-04: Standalone Hosted Concept Project Demos**
   - **Category:** Frontend Polish
-  - **Description:** Deploy live interactive preview subdomains for the concept projects:
+  - **Description:** The Bali Villa concept already links to its deployed build. Optionally add dedicated subdomains if more concept demos are built:
     - `bali-villa.dolonda.my.id` (Live responsive hospitality demo)
-    - `saas-preview.dolonda.my.id` (Live interactive dashboard with mock state, filters, and charts)
 
 - [ ] **BACKLOG-05: Case Study Modal / Drawer Views**
   - **Category:** UX Feature

@@ -87,6 +87,18 @@ export const Contact: React.FC = () => {
             </svg>
             {contact.whatsappLabel}
           </a>
+
+          {/* CV download */}
+          <a
+            href={contactDetails.cvUrl}
+            download
+            className="inline-flex items-center gap-3 rounded-full font-heading font-bold text-canvas border border-canvas/20 px-6 py-4 hover:border-canvas/60 hover:bg-canvas/5 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-accent focus-visible:ring-offset-2 focus-visible:ring-offset-ink text-sm sm:text-base"
+          >
+            <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3M4 4h16M4 20h16" />
+            </svg>
+            {contact.cvLabel}
+          </a>
         </div>
 
         {/* Footer metadata row */}

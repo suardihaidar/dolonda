@@ -21,24 +21,39 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, index, onOpen
             isEven ? 'lg:order-1' : 'lg:order-2'
           }`}
         >
-          <button
-            type="button"
-            onClick={() => onOpen(project)}
-            aria-label={work.openGalleryAria(project.title)}
-            className="relative block h-full w-full text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-accent"
-          >
-            <div className="h-full w-full transition-transform duration-500 group-hover:scale-[1.015]">
-              <img
-                src={project.previewImage}
-                alt=""
-                loading="lazy"
-                decoding="async"
-                width={2000}
-                height={1299}
-                className="h-full w-full object-contain object-center p-10"
-              />
+          {project.previewImage ? (
+            <button
+              type="button"
+              onClick={() => onOpen(project)}
+              aria-label={work.openGalleryAria(project.title)}
+              className="relative block h-full w-full text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-accent"
+            >
+              <div className="h-full w-full transition-transform duration-500 group-hover:scale-[1.015]">
+                <img
+                  src={project.previewImage}
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                  width={2000}
+                  height={1299}
+                  className="h-full w-full object-contain object-center p-10"
+                />
+              </div>
+            </button>
+          ) : (
+            <div className="flex h-full min-h-[16rem] w-full flex-col justify-center gap-4 p-10">
+              {project.period && (
+                <span className="font-mono text-xs uppercase tracking-widest text-ink-subtle">
+                  {project.period}
+                </span>
+              )}
+              {project.note && (
+                <p className="max-w-sm font-body text-sm leading-relaxed text-ink-muted">
+                  {project.note}
+                </p>
+              )}
             </div>
-          </button>
+          )}
         </div>
 
         {/* Case study text — 5 of 12 columns */}
@@ -55,7 +70,9 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, index, onOpen
               className={`shrink-0 rounded-full border px-2.5 py-1 font-mono text-[11px] ${
                 project.badgeTone === 'commissioned'
                   ? 'border-lime-accent bg-lime-accent text-ink'
-                  : 'border-blue-accent/30 text-blue-accent'
+                  : project.badgeTone === 'employer'
+                    ? 'border-ink/30 text-ink'
+                    : 'border-blue-accent/30 text-blue-accent'
               }`}
             >
               {project.badgeLabel}
@@ -99,16 +116,18 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, index, onOpen
               ))}
             </div>
             <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
-              <button
-                type="button"
-                onClick={() => onOpen(project)}
-                className="inline-flex items-center gap-2 border-b border-ink pb-0.5 font-mono text-xs uppercase tracking-widest text-ink transition-colors hover:border-blue-accent hover:text-blue-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-accent focus-visible:ring-offset-2 focus-visible:ring-offset-canvas rounded-sm"
-              >
-                {work.viewGallery}
-                <span aria-hidden="true" className="text-ink-subtle">
-                  {String(project.gallery.length).padStart(2, '0')} →
-                </span>
-              </button>
+              {project.gallery.length > 0 && (
+                <button
+                  type="button"
+                  onClick={() => onOpen(project)}
+                  className="inline-flex items-center gap-2 border-b border-ink pb-0.5 font-mono text-xs uppercase tracking-widest text-ink transition-colors hover:border-blue-accent hover:text-blue-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-accent focus-visible:ring-offset-2 focus-visible:ring-offset-canvas rounded-sm"
+                >
+                  {work.viewGallery}
+                  <span aria-hidden="true" className="text-ink-subtle">
+                    {String(project.gallery.length).padStart(2, '0')} →
+                  </span>
+                </button>
+              )}
               {project.url && (
                 <a
                   href={project.url}

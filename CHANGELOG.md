@@ -5,6 +5,39 @@ Commit messages serve as the primary identifiers for each recorded entry.
 
 ---
 
+## [0.10.0] — 2026-12-07
+
+### Credibility Review — Prerendering, Honest Copy & Employer Case Studies
+
+- **`feat(build): prerender the page to static HTML and hydrate on the client`**
+  - **Details:** The site was a pure client-rendered SPA: `index.html` shipped an empty `<div id="root">`, so search engines and link previews that fetch the raw HTML saw no content. That also contradicted the site's own "static first" pitch. The build now renders the page to real HTML at build time and hydrates it in the browser, with no new runtime dependency and no change to the Cloudflare Pages target.
+  - **Build pipeline:** `npm run build` now runs `tsc && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs`. New `src/entry-server.tsx` exports `render(locale)` using `renderToString`; `scripts/prerender.mjs` writes the English markup into `dist/index.html` and the Indonesian markup into `dist/id/index.html`. A `build:client` script keeps the plain client build available.
+  - **Per-locale routes:** English prerenders to `dist/index.html` (`/`) and Indonesian to `dist/id/index.html` (`/id/`), each with its own `<html lang>`, `<title>`, meta description, canonical, `og:locale`, and localized body — so no client-side language repaint. The language toggle navigates between `/` and `/id/` and stores the choice; a first visit to `/` follows the browser language once via `location.replace('/id/')` unless an explicit choice exists. `public/_redirects` maps `/id` → `/id/` for Cloudflare Pages. The nav wordmark and locale-aware home link preserve the current locale's route.
+  - **Hydration:** `main.tsx` derives the locale from `window.location.pathname` and uses `hydrateRoot` when the root already has markup (falling back to `createRoot` in dev). Server and client render the same locale, so there is no hydration mismatch.
+  - **SEO extras:** Added `public/sitemap.xml` with both locale URLs and hreflang alternates (`en`, `id`, `x-default`) in the document head.
+  - **Verified:** `npm run build` clean; `dist/index.html` (`lang="en"`, English copy) and `dist/id/index.html` (`lang="id"`, Indonesian copy) each contain their localized `<h1`, projects, services, and CV link; `/cv.pdf` serves `application/pdf` (125,721 bytes).
+
+- **`docs(copy): replace 'pilot' with demo and user acceptance testing`**
+  - **Details:** The POS copy claimed "Currently in pilot with the store", but the app was delivered for demo and user acceptance testing and day-to-day use is not confirmed. Wording now matches what actually happened, in both locales (`Delivered to the store for demo and user acceptance testing.` / `Sudah diserahkan ke toko untuk demo dan user acceptance testing.`), including the About essay.
+  - **Rule:** "pilot" is reserved for a client-confirmed pilot.
+
+- **`feat(work): add two anonymized employer case studies`**
+  - **Details:** With one real project and one concept, the work section was thin. Added **02 Internal Access & Chargeback Portal** (React, Vite, Redux) and **03 Multi-Brand Ordering & Loyalty Admin Portal** (AngularJS, jQuery, DataTables, Quill), both employer work from 2023–2025. Bali Villa renumbered `02` → `04`.
+  - **Layout:** These projects have no screenshots, so `ProjectCard` renders a typographic media panel (period + note) instead of an image, the gallery button only renders when `gallery.length > 0`, and a new `employer` badge tone (neutral `border-ink/30`) sits beside the existing `commissioned` (lime) and `concept` (blue) tones. `previewImage` is now optional; `ProjectCopy`/`Project` gained optional `period` and `note`.
+
+- **`docs(about): add an experience sourcing line and standardize the name form`**
+  - **Details:** "Seven years" had no traceable source. About now names the remote Singapore-based product team (2023–2025) and earlier roles at Binar Academy and Refactory.id, backed by the two new employer case studies. Full-name mentions standardised to **Muhammad Suardi (Ardi)** in meta, About, and `index.html`; "Ardi" stays as the display nickname.
+
+- **`feat(contact): add a CV download and an ongoing-work service`**
+  - **Details:** Contact gained a "Download CV" action beside Email and WhatsApp. The CV is a committed snapshot at `public/cv.pdf` (a 2-page PDF exported from the founder's Google Doc), served same-origin at `/cv.pdf` so the `download` attribute works and the link cannot break from a Drive permission change. When the source Doc changes, re-export and replace `public/cv.pdf`. Added a fourth service, **Ongoing React & React Native Work — Hourly or monthly retainer**, so larger/retained jobs have a place beyond the $100–$150 entry points.
+
+- **`docs(tech): remove the unsupported WCAG 2.1 AA claim`**
+  - **Details:** Neither the CV nor LinkedIn evidences a WCAG audit, so `Accessibility (WCAG 2.1 AA)` was removed from the tech pillar in both locales. WordPress stays (proof line to be added to the CV out-of-band).
+
+- **Release:** `package.json` and `package-lock.json` bumped `0.9.1` → `0.10.0`.
+
+---
+
 ## [0.9.1] — 2026-12-03
 
 ### Indonesian Footer Copy
